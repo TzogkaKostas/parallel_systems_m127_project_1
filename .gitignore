@@ -1,2 +1,4 @@
-question_1_1
-question_1_1_pthreads
+*.o
+monte_carlo_pi
+monte_carlo_pi_pthreads
+monte_carlo_pi_omp
