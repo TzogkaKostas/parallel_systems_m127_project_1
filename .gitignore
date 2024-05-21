@@ -2,3 +2,10 @@
 monte_carlo_pi
 monte_carlo_pi_pthreads
 monte_carlo_pi_omp
+.vscode/c_cpp_properties.json
+.gitignore
+.vscode/launch.json
+.vscode/settings.json
+assignment_1_1/.vscode/launch.json
+assignment_1_1/.vscode/c_cpp_properties.json
+assignment_1_1/.vscode/settings.json

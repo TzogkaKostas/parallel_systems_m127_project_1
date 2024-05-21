@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
+#include "../common/timer.h"
 #ifdef MONTE_CARLO_PI_PTHREADS
 #include <pthread.h>
 #endif
@@ -159,13 +160,12 @@ long long int monte_carlo_circle_points_omp() {
 int main(int argc, char* argv[]) {
 	double estimated_pi;
 	long long int circle_points = 0;
-	struct timespec start, end;
-	double elapsed;
+	double start, finish;
 
 	if (parse_arguments(argc, argv, &g_num_of_points, &g_num_of_threads) != 0)
 		return 1;
 
-	clock_gettime(CLOCK_MONOTONIC, &start);
+	GET_TIME(start);
 
 	#ifdef MONTE_CARLO_PI
 		circle_points = monte_carlo_circle_points(0, g_num_of_points);
@@ -175,13 +175,12 @@ int main(int argc, char* argv[]) {
 		circle_points = monte_carlo_circle_points_omp();
 	#endif
 
-	clock_gettime(CLOCK_MONOTONIC, &end);
+	GET_TIME(finish);
 
 	estimated_pi = 4*circle_points/((double) g_num_of_points);
 
 	printf("Estimated PI: %f\n", estimated_pi);
-	elapsed = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
-    printf("Execution time: %f seconds\n", elapsed);
+    printf("Execution time: %f seconds\n", finish - start);
 
 	return 0;
 }
