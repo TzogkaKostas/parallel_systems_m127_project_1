@@ -91,10 +91,10 @@ void* _matrix_multiplication(void* rank) {
 		for (int j = 0; j < rows_M; j++) {
 			sum = 0.0;
 			for (int k = 0; k < cols_N; k++) {
-				printf("%lf %lf\n", matrix_A[i*cols_N+k], matrix_B[k*rows_M+j]);
+				// printf("%lf %lf\n", matrix_A[i*cols_N+k], matrix_B[k*rows_M+j]);
 				sum += matrix_A[i*cols_N+k] * matrix_B[k*rows_M+j];
 			}
-			printf("\n");
+			// printf("\n");
 			matrix_C[i*rows_M+j] = sum;
 		}
 	}
@@ -136,9 +136,9 @@ int main(int argc, char* argv[]) {
 
 	GET_TIME(finish);
 
-	print_matrix(matrix_A, rows_M, cols_N);
-	print_matrix(matrix_B, cols_N, rows_M);
-	print_matrix(matrix_C, rows_M, rows_M);
+	// print_matrix(matrix_A, rows_M, cols_N);
+	// print_matrix(matrix_B, cols_N, rows_M);
+	// print_matrix(matrix_C, rows_M, rows_M);
 	printf("Execution time: %f seconds\n", finish - start);
 
 
