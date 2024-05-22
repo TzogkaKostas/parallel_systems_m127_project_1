@@ -63,9 +63,7 @@ int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *n
 }
 
 /**
- * @brief Get a random number between -1 and 1
- * 
- * @return double 
+ * Get a random number between -1 and 1
  */
 double get_random_number() {
 	return (rand()/((double)RAND_MAX))*2 - 1;;
@@ -107,7 +105,7 @@ void* _monte_carlo_circle_points_pthreads(void *data) {
 }
 
 long long int monte_carlo_circle_points_pthreads () {
-	pthread_t* thread_handles;
+	pthread_t *thread_handles;
 
 	g_points_per_thread = g_num_of_points/(double)g_num_of_threads;
 	thread_handles = malloc(g_num_of_threads*sizeof(pthread_t));
