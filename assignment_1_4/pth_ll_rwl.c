@@ -27,9 +27,13 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <pthread.h>
 #include "../common/my_rand.h"
 #include "../common/timer.h"
+
+#define HELP_MESSAGE "Usage: %s -p <num of threads> -k <num of keys> " \
+			" -o <num of ops> -s <search percentage> -i <insert percentage>\n"
 
 /* Random ints are less than MAX_KEY */
 const int MAX_KEY = 100000000;
@@ -43,11 +47,11 @@ struct list_node_s {
 
 /* Shared variables */
 struct      list_node_s* head = NULL;  
-int         thread_count;
-int         total_ops;
-double      insert_percent;
-double      search_percent;
-double      delete_percent;
+int         thread_count = 0;
+int         total_ops = 0;
+double      insert_percent = 0.0;
+double      search_percent = 0.0;
+double      delete_percent = 0.0;
 pthread_rwlock_t    rwlock;
 pthread_mutex_t     count_mutex;
 int         member_count = 0, insert_count = 0, delete_count = 0;
@@ -55,6 +59,8 @@ int         member_count = 0, insert_count = 0, delete_count = 0;
 /* Setup and cleanup */
 void        Usage(char* prog_name);
 void        Get_input(int* inserts_in_main_p);
+int parse_arguments(int argc, char* argv[], int *inserts_in_main_p, 
+					 int *num_of_threads);
 
 /* Thread function */
 void*       Thread_work(void* rank);
@@ -76,19 +82,17 @@ int main(int argc, char* argv[]) {
    unsigned seed = 1;
    double start, finish;
 
-   if (argc != 2) Usage(argv[0]);
-   thread_count = strtol(argv[1],NULL,10);
-
-   Get_input(&inserts_in_main);
+	if (parse_arguments(argc, argv, &inserts_in_main, &thread_count) != 0)
+		return 1;
 
    /* Try to insert inserts_in_main keys, but give up after */
    /* 2*inserts_in_main attempts.                           */
    i = attempts = 0;
    while ( i < inserts_in_main && attempts < 2*inserts_in_main ) {
-      key = my_rand(&seed) % MAX_KEY;
-      success = Insert(key);
-      attempts++;
-      if (success) i++;
+	  key = my_rand(&seed) % MAX_KEY;
+	  success = Insert(key);
+	  attempts++;
+	  if (success) i++;
    }
    printf("Inserted %ld keys in empty list\n", i);
 
@@ -104,10 +108,10 @@ int main(int argc, char* argv[]) {
 
    GET_TIME(start);
    for (i = 0; i < thread_count; i++)
-      pthread_create(&thread_handles[i], NULL, Thread_work, (void*) i);
+	  pthread_create(&thread_handles[i], NULL, Thread_work, (void*) i);
 
    for (i = 0; i < thread_count; i++)
-      pthread_join(thread_handles[i], NULL);
+	  pthread_join(thread_handles[i], NULL);
    GET_TIME(finish);
    printf("Elapsed time = %e seconds\n", finish - start);
    printf("Total ops = %d\n", total_ops);
@@ -132,7 +136,7 @@ int main(int argc, char* argv[]) {
 
 /*-----------------------------------------------------------------*/
 void Usage(char* prog_name) {
-   fprintf(stderr, "usage: %s <thread_count>\n", prog_name);
+   fprintf(stderr, HELP_MESSAGE, prog_name);
    exit(0);
 }  /* Usage */
 
@@ -150,6 +154,46 @@ void Get_input(int* inserts_in_main_p) {
    delete_percent = 1.0 - (search_percent + insert_percent);
 }  /* Get_input */
 
+int parse_arguments(int argc, char* argv[], int *inserts_in_main_p, 
+					 int *num_of_threads) {
+   for (int i = 1; i < argc; i++) {
+		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
+			printf(HELP_MESSAGE, argv[0]);
+			return 1;
+		} 
+		else if (strcmp(argv[i], "-k") == 0) {
+			*inserts_in_main_p = atoi(argv[i+1]);
+		}
+		else if (strcmp(argv[i], "-o") == 0) {
+			total_ops = atoi(argv[i+1]);
+		}
+	  else if (strcmp(argv[i], "-s") == 0) {
+			search_percent = strtod(argv[i+1], NULL);
+		}
+	  else if (strcmp(argv[i], "-i") == 0) {
+			insert_percent = strtod(argv[i+1], NULL);
+		}
+		else if (strcmp(argv[i], "-p") == 0) {
+			*num_of_threads = atoi(argv[i+1]);
+		}
+	}
+
+   	delete_percent = 1.0 - (search_percent + insert_percent);
+
+	if (*inserts_in_main_p < 0 || total_ops < 0 || search_percent < 0.0 ||
+		 insert_percent < 0.0 || delete_percent < 0.0 || *num_of_threads <= 0) {
+		printf(HELP_MESSAGE, argv[0]);
+		return 2;
+	}
+
+	printf("num_of_threads: %d, inserts_in_main_p: %d, total_ops: %d, "
+			"search_percent: %lf, insert_percent: %lf, delete_percent:%lf \n", 
+		 	*num_of_threads, *inserts_in_main_p, total_ops, search_percent, 
+			insert_percent, delete_percent);
+
+	return 0;
+}
+
 /*-----------------------------------------------------------------*/
 /* Insert value in correct numerical location into list */
 /* If value is not in list, return 1, else return 0 */
@@ -160,20 +204,20 @@ int Insert(int value) {
    int rv = 1;
    
    while (curr != NULL && curr->data < value) {
-      pred = curr;
-      curr = curr->next;
+	  pred = curr;
+	  curr = curr->next;
    }
 
    if (curr == NULL || curr->data > value) {
-      temp = malloc(sizeof(struct list_node_s));
-      temp->data = value;
-      temp->next = curr;
-      if (pred == NULL)
-         head = temp;
-      else
-         pred->next = temp;
+	  temp = malloc(sizeof(struct list_node_s));
+	  temp->data = value;
+	  temp->next = curr;
+	  if (pred == NULL)
+		 head = temp;
+	  else
+		 pred->next = temp;
    } else { /* value in list */
-      rv = 0;
+	  rv = 0;
    }
 
    return rv;
@@ -187,8 +231,8 @@ void Print(void) {
 
    temp = head;
    while (temp != (struct list_node_s*) NULL) {
-      printf("%d ", temp->data);
-      temp = temp->next;
+	  printf("%d ", temp->data);
+	  temp = temp->next;
    }
    printf("\n");
 }  /* Print */
@@ -200,18 +244,18 @@ int  Member(int value) {
 
    temp = head;
    while (temp != NULL && temp->data < value)
-      temp = temp->next;
+	  temp = temp->next;
 
    if (temp == NULL || temp->data > value) {
 #     ifdef DEBUG
-      printf("%d is not in the list\n", value);
+	  printf("%d is not in the list\n", value);
 #     endif
-      return 0;
+	  return 0;
    } else {
 #     ifdef DEBUG
-      printf("%d is in the list\n", value);
+	  printf("%d is in the list\n", value);
 #     endif
-      return 1;
+	  return 1;
    }
 }  /* Member */
 
@@ -225,26 +269,26 @@ int Delete(int value) {
 
    /* Find value */
    while (curr != NULL && curr->data < value) {
-      pred = curr;
-      curr = curr->next;
+	  pred = curr;
+	  curr = curr->next;
    }
    
    if (curr != NULL && curr->data == value) {
-      if (pred == NULL) { /* first element in list */
-         head = curr->next;
+	  if (pred == NULL) { /* first element in list */
+		 head = curr->next;
 #        ifdef DEBUG
-         printf("Freeing %d\n", value);
+		 printf("Freeing %d\n", value);
 #        endif
-         free(curr);
-      } else { 
-         pred->next = curr->next;
+		 free(curr);
+	  } else { 
+		 pred->next = curr->next;
 #        ifdef DEBUG
-         printf("Freeing %d\n", value);
+		 printf("Freeing %d\n", value);
 #        endif
-         free(curr);
-      }
+		 free(curr);
+	  }
    } else { /* Not in list */
-      rv = 0;
+	  rv = 0;
    }
 
    return rv;
@@ -260,11 +304,11 @@ void Free_list(void) {
    following = current->next;
    while (following != NULL) {
 #     ifdef DEBUG
-      printf("Freeing %d\n", current->data);
+	  printf("Freeing %d\n", current->data);
 #     endif
-      free(current);
-      current = following;
-      following = current->next;
+	  free(current);
+	  current = following;
+	  following = current->next;
    }
 #  ifdef DEBUG
    printf("Freeing %d\n", current->data);
@@ -275,9 +319,9 @@ void Free_list(void) {
 /*-----------------------------------------------------------------*/
 int  Is_empty(void) {
    if (head == NULL)
-      return 1;
+	  return 1;
    else
-      return 0;
+	  return 0;
 }  /* Is_empty */
 
 /*-----------------------------------------------------------------*/
@@ -290,24 +334,24 @@ void* Thread_work(void* rank) {
    int ops_per_thread = total_ops/thread_count;
 
    for (i = 0; i < ops_per_thread; i++) {
-      which_op = my_drand(&seed);
-      val = my_rand(&seed) % MAX_KEY;
-      if (which_op < search_percent) {
-         pthread_rwlock_rdlock(&rwlock);
-         Member(val);
-         pthread_rwlock_unlock(&rwlock);
-         my_member_count++;
-      } else if (which_op < search_percent + insert_percent) {
-         pthread_rwlock_wrlock(&rwlock);
-         Insert(val);
-         pthread_rwlock_unlock(&rwlock);
-         my_insert_count++;
-      } else { /* delete */
-         pthread_rwlock_wrlock(&rwlock);
-         Delete(val);
-         pthread_rwlock_unlock(&rwlock);
-         my_delete_count++;
-      }
+	  which_op = my_drand(&seed);
+	  val = my_rand(&seed) % MAX_KEY;
+	  if (which_op < search_percent) {
+		 pthread_rwlock_rdlock(&rwlock);
+		 Member(val);
+		 pthread_rwlock_unlock(&rwlock);
+		 my_member_count++;
+	  } else if (which_op < search_percent + insert_percent) {
+		 pthread_rwlock_wrlock(&rwlock);
+		 Insert(val);
+		 pthread_rwlock_unlock(&rwlock);
+		 my_insert_count++;
+	  } else { /* delete */
+		 pthread_rwlock_wrlock(&rwlock);
+		 Delete(val);
+		 pthread_rwlock_unlock(&rwlock);
+		 my_delete_count++;
+	  }
    }  /* for */
 
    pthread_mutex_lock(&count_mutex);

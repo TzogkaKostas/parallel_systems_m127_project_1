@@ -12,9 +12,9 @@
 #include "../common/my_rand.h"
 
 #ifdef MONTE_CARLO_PI
-	#define HELP_MESSAGE "Usage: ./"__FILE__" -n <number of points>\n"
+	#define HELP_MESSAGE "Usage: %s -n <number of points>\n"
 #else
-	#define HELP_MESSAGE "Usage: ./"__FILE__" -n <number of points> -p <number of threads>\n"
+	#define HELP_MESSAGE "Usage: %s -n <number of points> -p <number of threads>\n"
 #endif
 
 
@@ -32,7 +32,7 @@ pthread_mutex_t g_counter_mutex;
 int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *num_of_threads) {
    for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
-			printf(HELP_MESSAGE);
+			printf(HELP_MESSAGE, argv[0]);
 			return 1;
 		} 
 		else if (strcmp(argv[i], "-n") == 0) {
@@ -46,14 +46,14 @@ int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *n
 	}
 
 	if (*num_of_points <= 0) {
-		printf(HELP_MESSAGE);
+		printf(HELP_MESSAGE, argv[0]);
 		return 2;
 	}
 	printf("Number of Points: %lld\n", *num_of_points);
 
 	#ifndef MONTE_CARLO_PI
 	if (*num_of_threads <= 0) {
-		printf(HELP_MESSAGE);
+		printf(HELP_MESSAGE, argv[0]);
 		return 3;
 	}
 	printf("Number of Threads: %d\n", *num_of_threads);

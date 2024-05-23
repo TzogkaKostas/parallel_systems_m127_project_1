@@ -4,19 +4,19 @@
 #include <string.h>
 #include "../common/timer.h"
 
-#define HELP_MESSAGE "Usage: ./"__FILE__" -m <rows> -n <columns> -p <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -p <number of threads>\n"
 
 
 int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_of_threads) {
    for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
-			printf(HELP_MESSAGE);
+			printf(HELP_MESSAGE, argv[0]);
 			return 1;
 		} 
 		else if (strcmp(argv[i], "-m") == 0) {
 			*rows_M = atoi(argv[i+1]);
 		}
-	  else if (strcmp(argv[i], "-n") == 0) {
+		else if (strcmp(argv[i], "-n") == 0) {
 			*cols_N = atoi(argv[i+1]);
 		}
 		else if (strcmp(argv[i], "-p") == 0) {
@@ -25,7 +25,7 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 	}
 
 	if (*rows_M <= 0 || *cols_N <= 0 || *num_of_threads <= 0) {
-		printf(HELP_MESSAGE);
+		printf(HELP_MESSAGE, argv[0]);
 		return 2;
 	}
 
