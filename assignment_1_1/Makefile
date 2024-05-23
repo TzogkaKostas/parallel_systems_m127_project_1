@@ -21,8 +21,8 @@ monte_carlo_pi_omp: monte_carlo_pi_omp.o my_rand.o
 	gcc -Wall -fopenmp monte_carlo_pi_omp.o my_rand.o -o monte_carlo_pi_omp
 
 # my_rand
-my_rand.o: my_rand.c
-	gcc -c my_rand.c 
+my_rand.o: ../common/my_rand.c
+	gcc -c ../common/my_rand.c
 
 clean:
 	rm -rf *.o monte_carlo_pi monte_carlo_pi_pthreads monte_carlo_pi_omp
