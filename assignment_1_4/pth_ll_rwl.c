@@ -31,12 +31,13 @@
 #include <pthread.h>
 #include "../common/my_rand.h"
 #include "../common/timer.h"
+#include "m127_rwlock.h"
 
 #define HELP_MESSAGE "Usage: %s -p <num of threads> -k <num of keys> " \
 			" -o <num of ops> -s <search percentage> -i <insert percentage>\n"
 
 /* Random ints are less than MAX_KEY */
-const int MAX_KEY = 100000000;
+const int MAX_KEY = 100;
 
 
 /* Struct for list nodes */
@@ -52,9 +53,11 @@ int         total_ops = 0;
 double      insert_percent = 0.0;
 double      search_percent = 0.0;
 double      delete_percent = 0.0;
-pthread_rwlock_t    rwlock;
-pthread_mutex_t     count_mutex;
+pthread_rwlock_t     rwlock;
+pthread_mutex_t      count_mutex;
 int         member_count = 0, insert_count = 0, delete_count = 0;
+
+m127_rwlock_t        m127_rwlock;
 
 /* Setup and cleanup */
 void        Usage(char* prog_name);
@@ -91,6 +94,7 @@ int main(int argc, char* argv[]) {
    while ( i < inserts_in_main && attempts < 2*inserts_in_main ) {
 	  key = my_rand(&seed) % MAX_KEY;
 	  success = Insert(key);
+     printf("Inserted %d key in the list %d\n", key, success);
 	  attempts++;
 	  if (success) i++;
    }
@@ -104,7 +108,7 @@ int main(int argc, char* argv[]) {
 
    thread_handles = malloc(thread_count*sizeof(pthread_t));
    pthread_mutex_init(&count_mutex, NULL);
-   pthread_rwlock_init(&rwlock, NULL);
+   m127_rwlock_init(&m127_rwlock);
 
    GET_TIME(start);
    for (i = 0; i < thread_count; i++)
@@ -126,13 +130,59 @@ int main(int argc, char* argv[]) {
 #  endif
 
    Free_list();
-   pthread_rwlock_destroy(&rwlock);
+   m127_rwlock_destroy(&m127_rwlock);
    pthread_mutex_destroy(&count_mutex);
    free(thread_handles);
 
    return 0;
 }  /* main */
 
+
+/*-----------------------------------------------------------------*/
+void* Thread_work(void* rank) {
+   long my_rank = (long) rank;
+   int i, val;
+   double which_op;
+   unsigned seed = my_rank + 1;
+   int my_member_count = 0, my_insert_count=0, my_delete_count=0;
+   int ops_per_thread = total_ops/thread_count;
+
+   for (i = 0; i < ops_per_thread; i++) {
+	  which_op = my_drand(&seed);
+	  val = my_rand(&seed) % MAX_KEY;
+	  if (which_op < search_percent) {
+       PRINTF("\t\t\t\t\tMember: %ld\n", my_rank);
+		 m127_rwlock_rdlock(&m127_rwlock, my_rank);
+		 Member(val);
+		 m127_rwlock_rdunlock(&m127_rwlock, my_rank);
+       PRINTF("\t\t\t\t\tMember: %ld done\n", my_rank);
+		 my_member_count++;
+	  } else if (which_op < search_percent + insert_percent) {
+       PRINTF("\t\t\t\t\tInsert: %ld\n", my_rank);
+		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
+		 Insert(val);
+		 m127_rwlock_wrunlock(&m127_rwlock, my_rank);
+       PRINTF("\t\t\t\t\tInsert: %ld done\n", my_rank);
+		 my_insert_count++;
+	  } else { /* delete */
+       PRINTF("\t\t\t\t\tDelete: %ld\n", my_rank);
+		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
+		 Delete(val);
+		 m127_rwlock_wrunlock(&m127_rwlock, my_rank);
+       PRINTF("\t\t\t\t\tDelete: %ld done\n", my_rank);
+		 my_delete_count++;
+	  }
+   }  /* for */
+
+   pthread_mutex_lock(&count_mutex);
+   member_count += my_member_count;
+   insert_count += my_insert_count;
+   delete_count += my_delete_count;
+   pthread_mutex_unlock(&count_mutex);
+
+   PRINTF("\t\t\t\t\t\t\tdone: %ld\n", my_rank);
+   return NULL;
+}  /* Thread_work */
 
 /*-----------------------------------------------------------------*/
 void Usage(char* prog_name) {
@@ -323,42 +373,3 @@ int  Is_empty(void) {
    else
 	  return 0;
 }  /* Is_empty */
-
-/*-----------------------------------------------------------------*/
-void* Thread_work(void* rank) {
-   long my_rank = (long) rank;
-   int i, val;
-   double which_op;
-   unsigned seed = my_rank + 1;
-   int my_member_count = 0, my_insert_count=0, my_delete_count=0;
-   int ops_per_thread = total_ops/thread_count;
-
-   for (i = 0; i < ops_per_thread; i++) {
-	  which_op = my_drand(&seed);
-	  val = my_rand(&seed) % MAX_KEY;
-	  if (which_op < search_percent) {
-		 pthread_rwlock_rdlock(&rwlock);
-		 Member(val);
-		 pthread_rwlock_unlock(&rwlock);
-		 my_member_count++;
-	  } else if (which_op < search_percent + insert_percent) {
-		 pthread_rwlock_wrlock(&rwlock);
-		 Insert(val);
-		 pthread_rwlock_unlock(&rwlock);
-		 my_insert_count++;
-	  } else { /* delete */
-		 pthread_rwlock_wrlock(&rwlock);
-		 Delete(val);
-		 pthread_rwlock_unlock(&rwlock);
-		 my_delete_count++;
-	  }
-   }  /* for */
-
-   pthread_mutex_lock(&count_mutex);
-   member_count += my_member_count;
-   insert_count += my_insert_count;
-   delete_count += my_delete_count;
-   pthread_mutex_unlock(&count_mutex);
-
-   return NULL;
-}  /* Thread_work */
