@@ -30,7 +30,7 @@ def parse_output(splitlines):
 
 	return num_of_threads, num_of_iterations, total_sum, execution_time
 
-def run_tests(executables, iterations_list, num_of_threads_list):
+def run_tests(executables, num_of_threads_list, iterations_list):
 	results = [['Threads', 'Iterations', 'Execution Time using Mutexes', 'Execution Time using fatomic']]
 	for num_of_threads in num_of_threads_list:
 		for iterations in iterations_list:
@@ -45,7 +45,7 @@ def run_tests(executables, iterations_list, num_of_threads_list):
 	return results
 			
 				
-def plot_table(data, figsize, filename, display_on_screen=False):
+def plot_table(data, filename, display_on_screen=False):
 	plt.figure(figsize=(10, 6))
 	plt.axis('off')
 	plt.table(cellText=data, loc='center', cellLoc='center')
@@ -60,12 +60,12 @@ def plot_table(data, figsize, filename, display_on_screen=False):
 
 
 executables = ['./sum_mutex', './sum_fatomic']
-iterations_list = [1000*(10**i) for i in range(6)] 
 num_of_threads_list = [1, 2, 4, 8]
+iterations_list = [1000*(10**i) for i in range(6)] 
 
 # iterations_list = [1000] 
 # num_of_threads_list = [1, 2]
 
 
-results = run_tests(executables, iterations_list, num_of_threads_list)
-plot_table(results, (len(num_of_threads_list)*len(iterations_list), 4), "./results/calculate_sum.png")
+results = run_tests(executables, num_of_threads_list, iterations_list)
+plot_table(results, "./results/calculate_sum.png")
