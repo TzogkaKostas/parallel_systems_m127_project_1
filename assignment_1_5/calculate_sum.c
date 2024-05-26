@@ -42,7 +42,7 @@ int parse_arguments(int argc, char* argv[], int *_total_iterations, int *_num_of
 		return 2;
 	}
 
-	printf("Number of Points: %d, Number of Threads: %d\n", 
+	printf("Number of iterations:%d\nNumber of Threads:%d\n", 
 			*_total_iterations, *_num_of_threads);
 
 	return 0;
@@ -122,11 +122,11 @@ int main(int argc, char* argv[]) {
 	GET_TIME(finish);
 
 	#ifdef SUM_USING_MUTEXES
-		printf("Sum using mutexes: %lld\n", sum);
+		printf("Sum using mutexes:%lld\n", sum);
 	#else
-		printf("Sum using fatomic: %lld\n", sum);
+		printf("Sum using fatomic:%lld\n", sum);
 	#endif
-	printf("Execution time: %f seconds\n", finish - start);
+	printf("Execution time:%f seconds\n", finish - start);
 
 	return 0;
 }
