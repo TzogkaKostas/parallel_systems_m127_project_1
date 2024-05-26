@@ -65,22 +65,23 @@ int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *n
 /**
  * Get a random number between -1 and 1
  */
-double get_random_number() {
-	return (rand()/((double)RAND_MAX))*2 - 1;;
+double get_random_number(unsigned *seed) {
+	return my_drand(seed)*2 - 1;
 }
 
 double get_square_distance(double point_x, double point_y) {
 	return point_x*point_x + point_y*point_y;
 }
 
-long long int monte_carlo_circle_points(long long int start_row, long long int end_row) {
+long long int monte_carlo_circle_points(long long int num_of_points, int my_rank) {
 	double x, y;
 	long long int circle_points, point;
+	unsigned seed = my_rank + 1;
 
 	circle_points = 0;
-	for (point = start_row; point < end_row; point++) {
-		x = get_random_number();
-		y = get_random_number();
+	for (point = 0; point < num_of_points; point++) {
+		x = get_random_number(&seed);
+		y = get_random_number(&seed);
 		if (get_square_distance(x, y) <= 1) 
 			circle_points++;
 	}
@@ -90,13 +91,10 @@ long long int monte_carlo_circle_points(long long int start_row, long long int e
 
 #ifdef MONTE_CARLO_PI_PTHREADS
 void* _monte_carlo_circle_points_pthreads(void *data) {
-	long long int my_circle_points, my_start_row, my_end_row;
+	long long int my_circle_points;
 	int my_rank = (long)data;
 
-	my_start_row = my_rank*g_points_per_thread;
-	my_end_row = my_start_row + g_points_per_thread;
-
-	my_circle_points = monte_carlo_circle_points(my_start_row, my_end_row);
+	my_circle_points = monte_carlo_circle_points(g_points_per_thread, my_rank);
 
 	pthread_mutex_lock(&g_counter_mutex);
 	g_circle_points += my_circle_points;
@@ -128,13 +126,10 @@ long long int monte_carlo_circle_points_pthreads () {
 
 #ifdef MONTE_CARLO_PI_OMP
 void* _monte_carlo_circle_points_omp(void *data) {
-	long long int my_circle_points, my_start_row, my_end_row;
+	long long int my_circle_points;
 	int my_rank = (long)data;
 
-	my_start_row = my_rank*g_points_per_thread;
-	my_end_row = my_start_row + g_points_per_thread;
-
-	my_circle_points = monte_carlo_circle_points(my_start_row, my_end_row);
+	my_circle_points = monte_carlo_circle_points(g_points_per_thread, my_rank);
 
 	g_circle_points += my_circle_points;
 
@@ -166,7 +161,7 @@ int main(int argc, char* argv[]) {
 	GET_TIME(start);
 
 	#ifdef MONTE_CARLO_PI
-		circle_points = monte_carlo_circle_points(0, g_num_of_points);
+		circle_points = monte_carlo_circle_points(g_num_of_points, 0);
 	#elif MONTE_CARLO_PI_PTHREADS
 		circle_points = monte_carlo_circle_points_pthreads();
 	#elif MONTE_CARLO_PI_OMP
