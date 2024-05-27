@@ -61,8 +61,8 @@ executables = ['./matrix_vec_mult_omp']
 matrix_sizes = [(8000, 8000), (8, 8000000)]
 num_of_threads_list = [80, 1, 2, 4, 8]
 
-matrix_sizes = [(100, 100), (200, 200)]
-num_of_threads_list = [80, 1, 2, 4, 8]
+matrix_sizes = [(8000, 8000), (16000, 16000)]
+num_of_threads_list = [1, 2, 4, 8, 80]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
 print(results)

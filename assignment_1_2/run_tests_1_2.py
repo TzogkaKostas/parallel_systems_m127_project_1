@@ -62,7 +62,7 @@ matrix_sizes = [(8000, 8000), (8, 8000000)]
 num_of_threads_list = [80, 1, 2, 4, 8]
 
 matrix_sizes = [(2000, 2000)]
-num_of_threads_list = [80, 1, 2, 4, 8]
+num_of_threads_list = [1, 2, 4, 8, 80]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
 plot_table(results, "./results/matrix_mult_pthreads.png")
