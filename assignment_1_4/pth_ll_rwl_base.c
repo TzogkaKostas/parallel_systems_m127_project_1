@@ -89,8 +89,9 @@ int main(int argc, char* argv[]) {
    /* 2*inserts_in_main attempts.                           */
    i = attempts = 0;
    while ( i < inserts_in_main && attempts < 2*inserts_in_main ) {
-	  key = my_rand(&seed) % MAX_KEY;
-	  success = Insert(key);
+	//   key = my_rand(&seed) % MAX_KEY;
+	  success = Insert(i);
+     printf("Inserted %d key in the list %d\n", i, success);
 	  attempts++;
 	  if (success) i++;
    }
@@ -277,13 +278,13 @@ int Delete(int value) {
 	  if (pred == NULL) { /* first element in list */
 		 head = curr->next;
 #        ifdef DEBUG
-		 printf("Freeing %d\n", value);
+		//  printf("Freeing %d\n", value);
 #        endif
 		 free(curr);
 	  } else { 
 		 pred->next = curr->next;
 #        ifdef DEBUG
-		 printf("Freeing %d\n", value);
+		//  printf("Freeing %d\n", value);
 #        endif
 		 free(curr);
 	  }
@@ -304,14 +305,14 @@ void Free_list(void) {
    following = current->next;
    while (following != NULL) {
 #     ifdef DEBUG
-	  printf("Freeing %d\n", current->data);
+	//   printf("Freeing %d\n", current->data);
 #     endif
 	  free(current);
 	  current = following;
 	  following = current->next;
    }
 #  ifdef DEBUG
-   printf("Freeing %d\n", current->data);
+   // printf("Freeing %d\n", current->data);
 #  endif
    free(current);
 }  /* Free_list */
@@ -335,8 +336,9 @@ void* Thread_work(void* rank) {
 
    for (i = 0; i < ops_per_thread; i++) {
 	  which_op = my_drand(&seed);
-     printf("op: %lf\n", which_op);
-	  val = my_rand(&seed) % MAX_KEY;
+	//   val = my_rand(&seed) % MAX_KEY;
+     val = i;
+   //   printf("val: %lf %ld\n", which_op, my_rank);
 	  if (which_op < search_percent) {
 		 pthread_rwlock_rdlock(&rwlock);
 		 Member(val);
