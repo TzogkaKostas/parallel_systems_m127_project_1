@@ -85,17 +85,25 @@ void* _matrix_multiplication(void* rank) {
 	int local_m = rows_M/num_of_threads; 
 	int my_first_row = my_rank*local_m;
 	int my_last_row = my_first_row + local_m;
+	#ifndef FALSE_SHARING
 	double sum;
+	#endif
 
 	for (int i = my_first_row; i < my_last_row; i++) {
 		for (int j = 0; j < rows_M; j++) {
+			#ifndef FALSE_SHARING
 			sum = 0.0;
+			#endif
 			for (int k = 0; k < cols_N; k++) {
-				// printf("%lf %lf\n", matrix_A[i*cols_N+k], matrix_B[k*rows_M+j]);
+				#ifdef FALSE_SHARING
+				matrix_C[i*rows_M+j] += matrix_A[i*cols_N+k] * matrix_B[k*rows_M+j];
+				#else
 				sum += matrix_A[i*cols_N+k] * matrix_B[k*rows_M+j];
+				#endif
 			}
-			// printf("\n");
+			#ifndef FALSE_SHARING
 			matrix_C[i*rows_M+j] = sum;
+			#endif
 		}
 	}
 
