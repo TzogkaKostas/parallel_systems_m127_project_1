@@ -92,11 +92,10 @@ int main(int argc, char* argv[]) {
    /* 2*inserts_in_main attempts.                           */
    i = attempts = 0;
    while ( i < inserts_in_main && attempts < 2*inserts_in_main ) {
-	//   key = my_rand(&seed) % MAX_KEY;
-	  success = Insert(i);
-     printf("Inserted %d key in the list %d\n", i, success);
-	  attempts++;
-	  if (success) i++;
+      key = my_rand(&seed) % MAX_KEY;
+      success = Insert(key);
+      attempts++;
+      if (success) i++;
    }
    printf("Inserted %ld keys in empty list\n", i);
 
@@ -117,7 +116,7 @@ int main(int argc, char* argv[]) {
    for (i = 0; i < thread_count; i++)
 	  pthread_join(thread_handles[i], NULL);
    GET_TIME(finish);
-   printf("Elapsed time = %e seconds\n", finish - start);
+   printf("Elapsed time: %e\n", finish - start);
    printf("Total ops = %d\n", total_ops);
    printf("member ops = %d\n", member_count);
    printf("insert ops = %d\n", insert_count);
@@ -148,11 +147,9 @@ void* Thread_work(void* rank) {
    int ops_per_thread = total_ops/thread_count;
 
    for (i = 0; i < ops_per_thread; i++) {
-	  which_op = my_drand(&seed);
-	//   val = my_rand(&seed) % MAX_KEY;
-     val = i;
-   //   printf("val: %lf %ld\n", which_op, my_rank);
-	  if (which_op < search_percent) {
+      which_op = my_drand(&seed);
+      val = my_rand(&seed) % MAX_KEY;
+      if (which_op < search_percent) {
        PRINTF("\t\t\t\t\tMember: %ld\n", my_rank);
 		 m127_rwlock_rdlock(&m127_rwlock, my_rank);
 		 Member(val);
@@ -300,12 +297,12 @@ int  Member(int value) {
 
    if (temp == NULL || temp->data > value) {
 #     ifdef DEBUG
-	  printf("%d is not in the list\n", value);
+	   printf("%d is not in the list\n", value);
 #     endif
 	  return 0;
    } else {
 #     ifdef DEBUG
-	  printf("%d is in the list\n", value);
+	   printf("%d is in the list\n", value);
 #     endif
 	  return 1;
    }
@@ -329,13 +326,13 @@ int Delete(int value) {
 	  if (pred == NULL) { /* first element in list */
 		 head = curr->next;
 #        ifdef DEBUG
-		//  printf("Freeing %d\n", value);
+		   printf("Freeing %d\n", value);
 #        endif
 		 free(curr);
 	  } else { 
 		 pred->next = curr->next;
 #        ifdef DEBUG
-		//  printf("Freeing %d\n", value);
+		   printf("Freeing %d\n", value);
 #        endif
 		 free(curr);
 	  }
@@ -356,14 +353,14 @@ void Free_list(void) {
    following = current->next;
    while (following != NULL) {
 #     ifdef DEBUG
-	//   printf("Freeing %d\n", current->data);
+	   printf("Freeing %d\n", current->data);
 #     endif
 	  free(current);
 	  current = following;
 	  following = current->next;
    }
 #  ifdef DEBUG
-   // printf("Freeing %d\n", current->data);
+   printf("Freeing %d\n", current->data);
 #  endif
    free(current);
 }  /* Free_list */
