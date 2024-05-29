@@ -3,9 +3,6 @@
 #include <string.h>
 #include "../common/timer.h"
 #include <pthread.h>
-#ifdef SUM_USING_FATOMIC
-#include <stdatomic.h>
-#endif
 
 #define HELP_MESSAGE "Usage: %s -i <iterations> -p <number of threads>\n"
 
@@ -13,13 +10,12 @@
 int num_of_threads;
 int total_iterations;
 int iters_per_thread;
+long long int total_sum;
 
 #ifdef SUM_USING_MUTEXES
 pthread_mutex_t sum_mutex;
-long long int total_sum;
-#else
-atomic_llong total_sum;
 #endif
+
 
 int parse_arguments(int argc, char* argv[], int *_total_iterations, int *_num_of_threads) {
    for (int i = 1; i < argc; i++) {
@@ -53,12 +49,10 @@ long long int calculate_sum(void *(*calculation_function)(void *data)) {
 
 	iters_per_thread = total_iterations/num_of_threads;
 	thread_handles = malloc(num_of_threads*sizeof(pthread_t));
+	total_sum = 0;
 
 #ifdef SUM_USING_MUTEXES
 	pthread_mutex_init(&sum_mutex, NULL);
-	total_sum = 0;
-#else
-	total_sum = ATOMIC_VAR_INIT(0);;
 #endif
 
 	for (long thread = 0; thread < num_of_threads; thread++) {
@@ -73,13 +67,7 @@ long long int calculate_sum(void *(*calculation_function)(void *data)) {
 	pthread_mutex_destroy(&sum_mutex);
 #endif
 
-#ifdef SUM_USING_MUTEXES
 	return total_sum;
-#else
-	return atomic_load(&total_sum);
-#endif
-
-
 }
 
 #ifdef SUM_USING_MUTEXES
@@ -97,7 +85,7 @@ void* calculate_sum_using_mutexes(void *data) {
 void* calculate_sum_using_fatomic(void *data) {
 
 	for (int i=0; i < iters_per_thread; i++) {
-		atomic_fetch_add(&total_sum, 1);
+		__atomic_fetch_add(&total_sum, 1, __ATOMIC_SEQ_CST);
 	}
 
 	return NULL;
