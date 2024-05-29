@@ -5,35 +5,38 @@
 #include <pthread.h>
 #include "../common/timer.h"
 
-#define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -p <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -m <rows of A> -n <columns of A and and rows of B> -p <columns of B> -t <number of threads>\n"
 
-int num_of_threads, rows_M, cols_N;
+int num_of_threads, size_M, size_N, size_P;
 double *matrix_A = NULL, *matrix_B = NULL, *matrix_C = NULL;
 
 
-int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_of_threads) {
+int parse_arguments(int argc, char* argv[], int *size_M, int *size_N, int *size_P, int *num_of_threads) {
    for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
 			printf(HELP_MESSAGE, argv[0]);
 			return 1;
 		} 
 		else if (strcmp(argv[i], "-m") == 0) {
-			*rows_M = atoi(argv[i+1]);
+			*size_M = atoi(argv[i+1]);
 		}
-	  else if (strcmp(argv[i], "-n") == 0) {
-			*cols_N = atoi(argv[i+1]);
+	  	else if (strcmp(argv[i], "-n") == 0) {
+			*size_N = atoi(argv[i+1]);
 		}
 		else if (strcmp(argv[i], "-p") == 0) {
+			*size_P = atoi(argv[i+1]);
+		}
+		else if (strcmp(argv[i], "-t") == 0) {
 			*num_of_threads = atoi(argv[i+1]);
 		}
 	}
 
-	if (*rows_M <= 0 || *cols_N <= 0 || *num_of_threads <= 0) {
+	if (*size_M <= 0 || *size_N <= 0 || *size_P <= 0 || *num_of_threads <= 0) {
 		printf(HELP_MESSAGE, argv[0]);
 		return 2;
 	}
 
-	printf("rows_M: %d\ncols_N: %d\nNumber of Threads: %d\n", *rows_M, *cols_N, *num_of_threads);
+	printf("size_M: %d\nsize_N: %d\nsize_P: %d\nNumber of Threads: %d\n", *size_M, *size_N, *size_P, *num_of_threads);
 
 	return 0;
 }
@@ -82,7 +85,7 @@ void free_matrix(double matrix[]) {
 
 void* _matrix_multiplication(void* rank) {
 	long my_rank = (long) rank;
-	int local_m = rows_M/num_of_threads; 
+	int local_m = size_M/num_of_threads; 
 	int my_first_row = my_rank*local_m;
 	int my_last_row = my_first_row + local_m;
 	#ifndef FALSE_SHARING
@@ -90,19 +93,19 @@ void* _matrix_multiplication(void* rank) {
 	#endif
 
 	for (int i = my_first_row; i < my_last_row; i++) {
-		for (int j = 0; j < rows_M; j++) {
+		for (int j = 0; j < size_P; j++) {
 			#ifndef FALSE_SHARING
 			sum = 0.0;
 			#endif
-			for (int k = 0; k < cols_N; k++) {
+			for (int k = 0; k < size_N; k++) {
 				#ifdef FALSE_SHARING
-				matrix_C[i*rows_M+j] += matrix_A[i*cols_N+k] * matrix_B[k*rows_M+j];
+				matrix_C[i*size_P+j] += matrix_A[i*size_N+k] * matrix_B[k*size_P+j];
 				#else
-				sum += matrix_A[i*cols_N+k] * matrix_B[k*rows_M+j];
+				sum += matrix_A[i*size_N+k] * matrix_B[k*size_P+j];
 				#endif
 			}
 			#ifndef FALSE_SHARING
-			matrix_C[i*rows_M+j] = sum;
+			matrix_C[i*size_P+j] = sum;
 			#endif
 		}
 	}
@@ -128,15 +131,15 @@ void matrix_multiplication_pthreads() {
 int main(int argc, char* argv[]) {
 	double start, finish;
 
-	if (parse_arguments(argc, argv, &rows_M, &cols_N, &num_of_threads) != 0)
+	if (parse_arguments(argc, argv, &size_M, &size_N, &size_P, &num_of_threads) != 0)
 		return 1;
 
-	initialize_matrix(&matrix_A, rows_M, cols_N);
-	initialize_matrix(&matrix_B, cols_N, rows_M);
-	initialize_matrix(&matrix_C, rows_M, rows_M);
+	initialize_matrix(&matrix_A, size_M, size_N);
+	initialize_matrix(&matrix_B, size_N, size_P);
+	initialize_matrix(&matrix_C, size_M, size_P);
 
-	generate_matrix(matrix_A, rows_M, cols_N);
-	generate_matrix(matrix_B, cols_N, rows_M);
+	generate_matrix(matrix_A, size_M, size_N);
+	generate_matrix(matrix_B, size_N, size_P);
 
 	GET_TIME(start);
 
@@ -144,11 +147,10 @@ int main(int argc, char* argv[]) {
 
 	GET_TIME(finish);
 
-	// print_matrix(matrix_A, rows_M, cols_N);
-	// print_matrix(matrix_B, cols_N, rows_M);
-	// print_matrix(matrix_C, rows_M, rows_M);
+	// print_matrix(matrix_A, size_M, size_N);
+	// print_matrix(matrix_B, size_N, size_P);
+	// print_matrix(matrix_C, size_M, size_P);
 	printf("Execution time: %f seconds\n", finish - start);
-
 
 	free_matrix(matrix_A);
 	free_matrix(matrix_B);
