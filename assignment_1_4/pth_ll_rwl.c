@@ -117,10 +117,10 @@ int main(int argc, char* argv[]) {
 	  pthread_join(thread_handles[i], NULL);
    GET_TIME(finish);
    printf("Elapsed time: %e\n", finish - start);
-   printf("Total ops = %d\n", total_ops);
-   printf("member ops = %d\n", member_count);
-   printf("insert ops = %d\n", insert_count);
-   printf("delete ops = %d\n", delete_count);
+   printf("Total ops: %d\n", total_ops);
+   printf("member ops: %d\n", member_count);
+   printf("insert ops: %d\n", insert_count);
+   printf("delete ops: %d\n", delete_count);
 
 #  ifdef OUTPUT
    printf("After threads terminate, list = \n");
@@ -353,14 +353,14 @@ void Free_list(void) {
    following = current->next;
    while (following != NULL) {
 #     ifdef DEBUG
-	   printf("Freeing %d\n", current->data);
+	   // printf("Freeing %d\n", current->data);
 #     endif
 	  free(current);
 	  current = following;
 	  following = current->next;
    }
 #  ifdef DEBUG
-   printf("Freeing %d\n", current->data);
+   // printf("Freeing %d\n", current->data);
 #  endif
    free(current);
 }  /* Free_list */

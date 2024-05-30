@@ -62,7 +62,7 @@ int m127_rwlock_wrlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 	PRINTF("m127_rwlock_wrlock entry %d\n", my_rank);
 	dump_struct(m127_rwlock, 0);
 
-	while (m127_rwlock->are_there_any_writers || m127_rwlock->num_of_readers > 0) {
+	while (m127_rwlock->are_there_any_writers || (m127_rwlock->num_of_readers > 0)) {
 		m127_rwlock->num_of_waiting_writers++;
 		pthread_cond_wait(&m127_rwlock->cond_var_writers, &m127_rwlock_mutex);
 		m127_rwlock->num_of_waiting_writers--;
@@ -88,7 +88,7 @@ int m127_rwlock_rdunlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 
 	m127_rwlock->num_of_readers--;
 
-	if (m127_rwlock->num_of_waiting_readers == 0) {
+	if (m127_rwlock->num_of_readers == 0) {
 		if (m127_rwlock->num_of_waiting_writers > 0) {
 			pthread_cond_signal(&m127_rwlock->cond_var_writers);
 		}
