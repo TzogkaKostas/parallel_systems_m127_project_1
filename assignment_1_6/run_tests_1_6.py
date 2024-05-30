@@ -5,9 +5,9 @@ from pathlib import Path
 
 def run_executable(executable, linear_system_size, num_of_threads, use_parallel_algorithm):
 	if use_parallel_algorithm:
-		arguments = ['-n', str(linear_system_size), '-t', str(num_of_threads), '-p']
+		arguments = ['-n', str(linear_system_size), '-p', '-t', str(num_of_threads)]
 	else:
-		arguments = ['-n', str(linear_system_size), '-t', str(num_of_threads)]
+		arguments = ['-n', str(linear_system_size)]
 
 	print(executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)

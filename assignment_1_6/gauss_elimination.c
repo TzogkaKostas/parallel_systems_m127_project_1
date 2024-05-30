@@ -6,10 +6,10 @@
 #include <pthread.h>
 
 
-#define HELP_MESSAGE "Usage: %s -n <Linear System size> -t <number of threads> [-p <Use of Parallel algorithm>]\n"
+#define HELP_MESSAGE "Usage: %s -n <Linear System size> [-p <Use of Parallel algorithm> -t <number of threads>]\n"
 
 
-int parse_arguments(int argc, char* argv[], int *_size, int *_num_of_threads, int *_use_parallel_algorithm) {
+int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algorithm, int *_num_of_threads) {
    for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
 			printf(HELP_MESSAGE, argv[0]);
@@ -26,7 +26,10 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_num_of_threads, in
 		}
 	}
 
-	if (*_size <= 0 || *_num_of_threads <= 0) {
+	printf("Linear System size:%d\nNumber of Threads:%d\nAlgorithm:%s\n", 
+			*_size, *_num_of_threads, *_use_parallel_algorithm  ? "Parallel" : "Serial");
+
+	if (*_size <= 0 || (*_use_parallel_algorithm && *_num_of_threads <= 0) ) {
 		printf(HELP_MESSAGE, argv[0]);
 		return 2;
 	}
@@ -37,6 +40,23 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_num_of_threads, in
 	return 0;
 }
 
+void gauss_elimination(double *matrix_A, double *vector_x , double *vector_b, int size) {
+	int i, j, k;
+	double ratio;
+	for (i = 0; i < size - 1; i++) {
+		for (j = i + 1; j < size; j++) {
+			ratio = matrix_A[j*size + i]/matrix_A[i*size + i];
+			for (k = i; k < size; k++)
+				matrix_A[j*size + k] -= (ratio*matrix_A[i*size + k]);
+			vector_b[j] -= (ratio*vector_b[i]);
+		}
+	}
+}
+
+void solve_linear_system(double *matrix_A, double *vector_x , double *vector_b, int size) {
+	gauss_elimination(matrix_A, vector_x, vector_b, size);
+}
+
 int main(int argc, char* argv[]) {
 	double start, finish;
 	double *matrix_A = NULL, *vector_x = NULL, *vector_b = NULL;
@@ -44,8 +64,8 @@ int main(int argc, char* argv[]) {
     int use_parallel_algorithm = 0;
     int num_of_threads = 0;
 
-	if (parse_arguments(argc, argv, &linear_system_size, &num_of_threads,
-                            &use_parallel_algorithm) != 0)
+	if (parse_arguments(argc, argv, &linear_system_size, &use_parallel_algorithm,
+                            &num_of_threads) != 0)
 		return 1;
 
 	initialize_matrix(&matrix_A, linear_system_size, linear_system_size);
@@ -55,12 +75,16 @@ int main(int argc, char* argv[]) {
 	generate_matrix(matrix_A, linear_system_size, linear_system_size);
 	generate_vector(vector_b, linear_system_size);
 
+	print_matrix(matrix_A, linear_system_size, linear_system_size);
+	print_column_vector(vector_x, linear_system_size);
+	print_column_vector(vector_b, linear_system_size);
+
 	GET_TIME(start);
     if (use_parallel_algorithm) {
-        sleep(1);
+        // sleep(1);
     }
     else {
-        sleep(2);
+		solve_linear_system(matrix_A, vector_x, vector_b, linear_system_size);
     }
 	GET_TIME(finish);
 
