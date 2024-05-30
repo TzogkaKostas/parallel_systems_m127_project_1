@@ -5,7 +5,7 @@
 #include "../common/timer.h"
 #include "../common/matrix_functions.h"
 
-#define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -p <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -t <number of threads>\n"
 
 
 int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_of_threads) {
@@ -20,7 +20,7 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 		else if (strcmp(argv[i], "-n") == 0) {
 			*cols_N = atoi(argv[i+1]);
 		}
-		else if (strcmp(argv[i], "-p") == 0) {
+		else if (strcmp(argv[i], "-t") == 0) {
 			*num_of_threads = atoi(argv[i+1]);
 		}
 	}
@@ -39,18 +39,14 @@ void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 						double vector_y[], int m, int n, int num_of_threads) {
 
 	int i, j;
-	// double temp;
 	double sum;
 
 # 	pragma omp parallel for num_threads(num_of_threads) default(none) \
 		private(i, j, sum) shared(matrix_A, vector_x, vector_y, m, n) \
 		schedule(dynamic, 1)
 	for (i = 0; i < m; i++) {
-		// vector_y[i] = 0.0;
 		sum = 0.0;
 		for (j = i; j < n; j++) {
-			// temp = matrix_A[i*n+j]*vector_x[j];
-			// vector_y[i] += temp;
 			sum += matrix_A[i*n+j]*vector_x[j];
 		}
 		vector_y[i] = sum;

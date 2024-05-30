@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def run_executable(executable, m, n, num_of_threads):
-	arguments = ['-m', str(m), '-n', str(n), '-p', str(num_of_threads)]
+	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
 
 	print(executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
