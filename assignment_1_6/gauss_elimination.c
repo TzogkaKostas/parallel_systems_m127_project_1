@@ -32,7 +32,7 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_num_of_threads, in
 	}
 
 	printf("Linear System size:%d\nNumber of Threads:%d\nAlgorithm:%s\n", 
-			*_size, *_num_of_threads, *_use_parallel_algorithm == 1 ? "Parallel" : "Serial");
+			*_size, *_num_of_threads, *_use_parallel_algorithm  ? "Parallel" : "Serial");
 
 	return 0;
 }
@@ -65,8 +65,8 @@ int main(int argc, char* argv[]) {
 	GET_TIME(finish);
 
 	print_matrix(matrix_A, linear_system_size, linear_system_size);
-	print_vector(vector_x, linear_system_size);
-	print_vector(vector_b, linear_system_size);
+	print_column_vector(vector_x, linear_system_size);
+	print_column_vector(vector_b, linear_system_size);
 	printf("Execution time:%f seconds\n", finish - start);
 
 	return 0;

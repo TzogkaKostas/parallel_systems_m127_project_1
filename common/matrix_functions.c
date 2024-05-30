@@ -78,7 +78,7 @@ void print_matrix(double matrix[], int m, int n) {
 	printf("\n");
 }
 
-void print_vector(double matrix[], int m) {
+static void print_vector(double matrix[], int m, int as_columns) {
 	int i;
 
 	if (!matrix || m <= 0) {
@@ -87,9 +87,17 @@ void print_vector(double matrix[], int m) {
 	}
 
 	for (i = 0; i < m; i++) {
-		printf("%6.3f ", matrix[i]);
+		printf("%6.3f %s", matrix[i], as_columns ? "\n" : "");
 	}
 	printf("\n\n");
+}
+
+void print_column_vector(double matrix[], int m) {
+	print_vector(matrix, m, 1);
+}
+
+void print_row_vector(double matrix[], int m) {
+	print_vector(matrix, m, 0);
 }
 
 void free_matrix(double matrix[]) {

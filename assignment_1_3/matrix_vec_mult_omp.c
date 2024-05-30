@@ -81,9 +81,9 @@ int main(int argc, char* argv[]) {
 
 	GET_TIME(finish);
 
-	// print_matrix(matrix_A, rows_M, cols_N);
-	// print_vector(vector_x, cols_N);
-	// print_vector(vector_y, rows_M);
+	print_matrix(matrix_A, rows_M, cols_N);
+	print_column_vector(vector_x, cols_N);
+	print_column_vector(vector_y, rows_M);
 	printf("Execution time: %f seconds\n", finish - start);
 
 
