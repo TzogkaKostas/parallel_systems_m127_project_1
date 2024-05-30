@@ -44,12 +44,12 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 				threads, points, estimated_PI, exec_time = ("-", "-", "-", "-")
 
 			output_pthreads = run_executable(executables[1], num_of_points, num_of_threads)
-			threads, points, estimated_PI2, exec_time2 = parse_output(output_pthreads.splitlines())
+			threads2, points2, estimated_PI2, exec_time2 = parse_output(output_pthreads.splitlines())
 
 			output_omp = run_executable(executables[2], num_of_points, num_of_threads)
-			threads, points, estimated_PI3, exec_time3 = parse_output(output_omp.splitlines())
+			threads3, points3, estimated_PI3, exec_time3 = parse_output(output_omp.splitlines())
 
-			results.append([points, threads, estimated_PI, estimated_PI2, estimated_PI3, exec_time, exec_time2, exec_time3])
+			results.append([num_of_points, num_of_threads, estimated_PI, estimated_PI2, estimated_PI3, exec_time, exec_time2, exec_time3])
 	
 	return results
 			
@@ -69,7 +69,7 @@ def plot_table(data, filename, display_on_screen=False):
 
 
 executables = ['./monte_carlo_pi', './monte_carlo_pi_pthreads', './monte_carlo_pi_omp']
-num_of_points_list = [10000000*(10**i) for i in range(2)]
+num_of_points_list = [10000000*(10**i) for i in range(3)]
 num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(executables, num_of_points_list, num_of_threads_list)
