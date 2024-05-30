@@ -7,4 +7,4 @@ sum_fatomic: calculate_sum.c
 	gcc -Wall calculate_sum.c -o sum_fatomic -lpthread -DSUM_USING_FATOMIC
 
 clean:
-	rm -rf sum_mutex sum_fatomic
+	rm -rf *.o sum_mutex sum_fatomic

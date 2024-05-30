@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../common/timer.h"
+#include "../common/matrix_functions.h"
 
 #define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -p <number of threads>\n"
 
@@ -34,118 +35,25 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 	return 0;
 }
 
-void initialize_matrix(double *matrix[], int m, int n) {
-	if (m <= 0 || n <= 0) {
-		printf("%s: m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	*matrix = malloc(m*n*sizeof(double));
-}
-
-void initialize_vector(double *vector[], int m) {
-	if (m <= 0) {
-		printf("%s: m <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	*vector = malloc(m*sizeof(double));
-}
-
-void generate_matrix(double matrix[], int m, int n) {
-	int i, j;
-
-	if (!matrix || m <= 0 || n <= 0) {
-		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++)
-		for (j = 0; j < n; j++)
-			matrix[i*n+j] = random()/((double) RAND_MAX);
-}
-
-void generate_upper_triangular_matrix(double matrix[], int m, int n) {
-	int i, j;
-
-	if (!matrix || m <= 0 || n <= 0) {
-		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++)
-		for (j = 0; j < n; j++)
-			if (i <= j)
-				matrix[i*n+j] = random()/((double) RAND_MAX);
-			else
-				matrix[i*n+j] = 0;
-}
-
-void generate_vector(double vector[], int m) {
-	int i;
-
-	if (!vector || m <= 0) {
-		printf("%s: !vector || m <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++)
-		vector[i] = random()/((double) RAND_MAX);
-}
-
-void print_matrix(double matrix[], int m, int n) {
-	int i, j;
-
-	if (!matrix || m <= 0 || n <= 0) {
-		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++) {
-		for (j = 0; j < n; j++)
-			printf("%6.3f ", matrix[i*n + j]);
-		printf("\n");
-	}
-	printf("\n");
-}
-
-void print_vector(double matrix[], int m) {
-	int i;
-
-	if (!matrix || m <= 0) {
-		printf("%s: !matrix || m <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++) {
-		printf("%6.3f ", matrix[i]);
-	}
-	printf("\n\n");
-}
-
-void free_matrix(double matrix[]) {
-	free(matrix);
-}
-
-void free_vector(double vector[]) {
-	free(vector);
-}
-
 void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 						double vector_y[], int m, int n, int num_of_threads) {
 
 	int i, j;
-	double temp;
+	// double temp;
+	double sum;
 
 # 	pragma omp parallel for num_threads(num_of_threads) default(none) \
-		private(i, j, temp) shared(matrix_A, vector_x, vector_y, m, n) \
+		private(i, j, sum) shared(matrix_A, vector_x, vector_y, m, n) \
 		schedule(dynamic, 1)
 	for (i = 0; i < m; i++) {
-		vector_y[i] = 0.0;
+		// vector_y[i] = 0.0;
+		sum = 0.0;
 		for (j = i; j < n; j++) {
-			temp = matrix_A[i*n+j]*vector_x[j];
-			vector_y[i] += temp;
+			// temp = matrix_A[i*n+j]*vector_x[j];
+			// vector_y[i] += temp;
+			sum += matrix_A[i*n+j]*vector_x[j];
 		}
+		vector_y[i] = sum;
 	}
 
 	return NULL;

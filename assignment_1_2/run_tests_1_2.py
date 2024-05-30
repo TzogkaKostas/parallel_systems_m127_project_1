@@ -65,8 +65,8 @@ matrix_sizes = [(8000, 8000, 80), (8000, 8000, 1), (8000, 8000, 2), (8000, 8000,
 				 (8, 8000000, 1), (8, 8000000, 2), (8, 8000000, 4), (8, 8000000, 8)]
 num_of_threads_list = [1, 2, 4, 8]
 
-# matrix_sizes = [(100, 100, 2)]
-# num_of_threads_list = [1, 2]
+matrix_sizes = [(1000, 1000, 2)]
+num_of_threads_list = [1, 2, 4 , 8]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
 print(results)

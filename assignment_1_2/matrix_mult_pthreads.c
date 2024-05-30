@@ -4,6 +4,7 @@
 #include <string.h>
 #include <pthread.h>
 #include "../common/timer.h"
+#include "../common/matrix_functions.h"
 
 #define HELP_MESSAGE "Usage: %s -m <rows of A> -n <columns of A and and rows of B> -p <columns of B> -t <number of threads>\n"
 
@@ -39,48 +40,6 @@ int parse_arguments(int argc, char* argv[], int *size_M, int *size_N, int *size_
 	printf("size_M: %d\nsize_N: %d\nsize_P: %d\nNumber of Threads: %d\n", *size_M, *size_N, *size_P, *num_of_threads);
 
 	return 0;
-}
-
-void initialize_matrix(double *matrix[], int m, int n) {
-	if (m <= 0 || n <= 0) {
-		printf("%s: m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	*matrix = malloc(m*n*sizeof(double));
-}
-
-void generate_matrix(double matrix[], int m, int n) {
-	int i, j;
-
-	if (!matrix || m <= 0 || n <= 0) {
-		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++)
-		for (j = 0; j < n; j++)
-			matrix[i*n+j] = random()/((double) RAND_MAX);
-}
-
-void print_matrix(double matrix[], int m, int n) {
-	int   i, j;
-
-	if (!matrix || m <= 0 || n <= 0) {
-		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
-		return;
-	}
-
-	for (i = 0; i < m; i++) {
-		for (j = 0; j < n; j++)
-			printf("%6.3f ", matrix[i*n + j]);
-		printf("\n");
-	}
-	printf("\n");
-}
-
-void free_matrix(double matrix[]) {
-	free(matrix);
 }
 
 void* _matrix_multiplication(void* rank) {

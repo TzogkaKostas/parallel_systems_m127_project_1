@@ -58,11 +58,8 @@ def plot_table(data, filename, display_on_screen=False):
 
 
 executables = ['./matrix_vec_mult_omp']
-matrix_sizes = [(8000, 8000), (8, 8000000)]
-num_of_threads_list = [80, 1, 2, 4, 8]
-
-matrix_sizes = [(8000, 8000), (16000, 16000)]
-num_of_threads_list = [1, 2, 4, 8, 80]
+matrix_sizes = [(10000, 10000), (20000, 20000)]
+num_of_threads_list = [1, 2, 4, 8, 16]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
 print(results)

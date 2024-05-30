@@ -18,3 +18,4 @@ assignment_1_3/matrix_vec_mult_omp
 assignment_1_2/false_sharing_matrix_mult_pthreads
 assignment_1_4/pth_ll_rwl_readers
 assignment_1_4/pth_ll_rwl_writers
+assignment_1_6/gauss_elimination
