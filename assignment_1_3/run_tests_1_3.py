@@ -1,12 +1,12 @@
 import subprocess
 import matplotlib.pyplot as plt
 from pathlib import Path
+import os
 
-
-def run_executable(executable, m, n, num_of_threads):
+def run_executable(executable, m, n, num_of_threads, schedule):
 	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
 
-	print(executable, ' '.join(arguments))
+	print('export OMP_SCHEDULE="' + schedule + '"; ', executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
 
 	if result.returncode != 0:
@@ -27,18 +27,24 @@ def parse_output(splitlines):
 			num_of_threads = int(splits[1])
 		elif splits[0] == "Execution time":
 			execution_time = float(splits[1].split()[0])
+		elif splits[0] == "Scheduling type":
+			scheduling_type = splits[1]
 
 
-	return num_of_threads, rows_M, rows_N, execution_time
+	return num_of_threads, rows_M, rows_N, execution_time, scheduling_type
 
-def run_tests(executables, matrix_sizes, num_of_threads_list):
-	results = [['m', 'n', 'Threads', 'Execution Time']]
+def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
+	results = [['m', 'n', 'Threads', 'Schedule Type', 'Execution Time']]
 	for (m, n) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
-			output_pthreads = run_executable(executables[0], m, n, num_of_threads)
-			num_of_threads, rows_M, rows_N, execution_time = parse_output(output_pthreads.splitlines())
+			for schedule in schedules:
+				os.environ["OMP_SCHEDULE"] = schedule
+				output_pthreads = run_executable(executables[0], m, n, num_of_threads, schedule)
+				num_of_threads, rows_M, rows_N, execution_time, scheduling_type = parse_output(output_pthreads.splitlines())
 
-			results.append([rows_M, rows_N, num_of_threads, execution_time])
+				# print(scheduling_type)
+
+				results.append([rows_M, rows_N, num_of_threads, schedule, execution_time])
 	
 	return results
 			
@@ -60,7 +66,8 @@ def plot_table(data, filename, display_on_screen=False):
 executables = ['./matrix_vec_mult_omp']
 matrix_sizes = [(10000, 10000), (20000, 20000)]
 num_of_threads_list = [1, 2, 4, 8, 16]
+schedules = ['static', 'guided', 'dynamic']
 
-results = run_tests(executables, matrix_sizes, num_of_threads_list)
+results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
 print(results)
 plot_table(results, "./results/matrix_vec_mult_omp.png")
