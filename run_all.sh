@@ -2,7 +2,7 @@
 
 for i in {1..6}
 do
-	echo -e "####################### Assignment 1_$i #######################"
+	printf "####################### Assignment 1_$i #######################\n"
 
     cd assignment_1_$i/
     make clean
@@ -10,6 +10,6 @@ do
     python3 run_tests_1_$i.py
     cd ..
 
-    echo -e ""
+	printf "###############################################################\n\n\n"
 done
 
