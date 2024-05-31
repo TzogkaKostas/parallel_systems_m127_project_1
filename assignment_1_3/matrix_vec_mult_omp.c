@@ -84,35 +84,35 @@ void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 int main(int argc, char* argv[]) {
 	double start, finish;
 
-	int num_of_threads, rows_M, cols_N;
+	int num_of_threads, size_M, size_N;
 	double *matrix_A = NULL, *vector_x = NULL, *vector_y = NULL;
 
-	if (parse_arguments(argc, argv, &rows_M, &cols_N, &num_of_threads) != 0)
+	if (parse_arguments(argc, argv, &size_M, &size_N, &num_of_threads) != 0)
 		return 1;
 
-	initialize_matrix(&matrix_A, rows_M, cols_N);
-	initialize_vector(&vector_x, cols_N);
-	initialize_vector(&vector_y, rows_M);
+	initialize_matrix(&matrix_A, size_M, size_N);
+	initialize_vector(&vector_x, size_N);
+	initialize_vector(&vector_y, size_M);
 
-	generate_upper_triangular_matrix(matrix_A, rows_M, cols_N);
-	generate_vector(vector_x, rows_M);
+	generate_upper_triangular_matrix(matrix_A, size_M, size_N);
+	generate_vector(vector_x, size_N);
 
 	GET_TIME(start);
 
-	matrix_multiplication_omp(matrix_A, vector_x, vector_y, rows_M, cols_N, num_of_threads);
+	matrix_multiplication_omp(matrix_A, vector_x, vector_y, size_M, size_N, num_of_threads);
 
 	GET_TIME(finish);
 
-	// print_matrix(matrix_A, rows_M, cols_N);
-	// print_column_vector(vector_x, cols_N);
-	// print_column_vector(vector_y, rows_M);
+	// print_matrix(matrix_A, size_M, size_N);
+	// print_column_vector(vector_x, size_N);
+	// print_column_vector(vector_y, size_M);
 	printf("Execution time: %f seconds\n", finish - start);
 	
 	print_schedule_type();
 
 	free_matrix(matrix_A);
 	free_vector(vector_x);
-	free_matrix(vector_y);
+	free_vector(vector_y);
 
 	return 0;
 }

@@ -50,7 +50,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 			
 				
 def plot_table(data, filename, display_on_screen=False):
-	plt.figure(figsize=(10, 6))
+	plt.figure(figsize=(10, 12))
 	plt.axis('off')
 	plt.table(cellText=data, loc='center', cellLoc='center')
 	fig = plt.figure(1)
@@ -64,8 +64,8 @@ def plot_table(data, filename, display_on_screen=False):
 
 
 executables = ['./matrix_vec_mult_omp']
-matrix_sizes = [(10000, 10000), (20000, 20000)]
-num_of_threads_list = [1, 2, 4, 8, 16]
+matrix_sizes = [(10000, 1000), (20000, 2000), (30000, 3000), (40000, 4000)]
+num_of_threads_list = [2, 4, 8, 16, 32]
 schedules = ['static', 'guided', 'dynamic']
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
