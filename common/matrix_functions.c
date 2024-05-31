@@ -34,6 +34,19 @@ void generate_matrix(double matrix[], int m, int n) {
 			matrix[i*n+j] = random()/((double) RAND_MAX);
 }
 
+void generate_matrix_rounded(double matrix[], int m, int n, int max) {
+	int i, j;
+
+	if (!matrix || m <= 0 || n <= 0) {
+		printf("%s: !matrix || m <= 0 || n <= 0\n", __PRETTY_FUNCTION__);
+		return;
+	}
+
+	for (i = 0; i < m; i++)
+		for (j = 0; j < n; j++)
+			matrix[i*n+j] = random()%max;
+}
+
 void generate_upper_triangular_matrix(double matrix[], int m, int n) {
 	int i, j;
 
@@ -60,6 +73,18 @@ void generate_vector(double vector[], int m) {
 
 	for (i = 0; i < m; i++)
 		vector[i] = random()/((double) RAND_MAX);
+}
+
+void generate_vector_rounded(double vector[], int m, int max) {
+	int i;
+
+	if (!vector || m <= 0) {
+		printf("%s: !vector || m <= 0\n", __PRETTY_FUNCTION__);
+		return;
+	}
+
+	for (i = 0; i < m; i++)
+		vector[i] = random()%max;
 }
 
 void print_matrix(double matrix[], int m, int n) {

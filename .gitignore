@@ -19,3 +19,5 @@ assignment_1_2/false_sharing_matrix_mult_pthreads
 assignment_1_4/pth_ll_rwl_readers
 assignment_1_4/pth_ll_rwl_writers
 assignment_1_6/gauss_elimination
+common/__pycache__/plot_functions.cpython-38.pyc
+assignment_1_1/__pycache__/run_tests_1_1.cpython-38.pyc

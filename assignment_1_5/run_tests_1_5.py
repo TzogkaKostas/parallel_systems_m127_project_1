@@ -1,7 +1,7 @@
 import subprocess
-import matplotlib.pyplot as plt
-from pathlib import Path
-from os.path import abspath
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.plot_functions import plot_table
 
 
 def run_executable(executable, iterations, num_of_threads):
@@ -46,18 +46,6 @@ def run_tests(executables, iterations_list, num_of_threads_list):
 			results.append([num_of_iters, threads, exec_time, exec_time2])
 	
 	return results
-			
-				
-def plot_table(data, filename, display_on_screen=False):
-	plt.figure(figsize=(10, 6))
-	plt.axis('off')
-	plt.table(cellText=data, loc='center', cellLoc='center')
-	fig = plt.figure(1)
-	Path("./results").mkdir(parents=True, exist_ok=True)
-	fig.savefig(filename, dpi=300)
-	if display_on_screen:
-		plt.show()
-	print("Results have been saved to " + abspath(filename))
 
 
 
@@ -72,4 +60,4 @@ num_of_threads_list = [1, 2, 4, 8]
 
 
 results = run_tests(executables, iterations_list, num_of_threads_list)
-plot_table(results, "./results/calculate_sum.png")
+plot_table(results, "./results/calculate_sum.png", (10, 6))

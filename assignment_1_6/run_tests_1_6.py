@@ -1,7 +1,7 @@
 import subprocess
-import matplotlib.pyplot as plt
-from pathlib import Path
-from os.path import abspath
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.plot_functions import plot_table
 
 
 def run_executable(executable, linear_system_size, num_of_threads, use_parallel_algorithm):
@@ -53,19 +53,6 @@ def run_tests(executables, linear_system_sizes, num_of_threads_list):
 			results.append([linear_system_size, num_of_threads, exec_time, exec_time2])
 	
 	return results
-			
-				
-def plot_table(data, filename, display_on_screen=False):
-	plt.figure(figsize=(10, 6))
-	plt.axis('off')
-	plt.table(cellText=data, loc='center', cellLoc='center')
-	fig = plt.figure(1)
-	Path("./results").mkdir(parents=True, exist_ok=True)
-	fig.savefig(filename, dpi=300)
-	if display_on_screen:
-		plt.show()
-	print("Results have been saved to " + abspath(filename))
-
 
 
 
@@ -75,4 +62,4 @@ linear_system_sizes = [3]
 num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(executables, linear_system_sizes, num_of_threads_list)
-plot_table(results, "./results/gauss_elimination.png")
+plot_table(results, "./results/gauss_elimination.png", (10, 6))

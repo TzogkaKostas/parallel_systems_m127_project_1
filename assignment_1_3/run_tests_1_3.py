@@ -1,8 +1,7 @@
 import subprocess
-import matplotlib.pyplot as plt
-from pathlib import Path
-import os
-from os.path import abspath
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.plot_functions import plot_table
 
 def run_executable(executable, m, n, num_of_threads, schedule):
 	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
@@ -47,19 +46,6 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 				results.append([rows_M, rows_N, num_of_threads, schedule, execution_time])
 	
 	return results
-			
-				
-def plot_table(data, filename, display_on_screen=False):
-	plt.figure(figsize=(10, 12))
-	plt.axis('off')
-	plt.table(cellText=data, loc='center', cellLoc='center')
-	fig = plt.figure(1)
-	Path("./results").mkdir(parents=True, exist_ok=True)
-	fig.savefig(filename, dpi=300)
-	if display_on_screen:
-		plt.show()
-	print("Results have been saved to " + abspath(filename))
-
 
 
 
@@ -70,4 +56,4 @@ num_of_threads_list = [2, 4, 8, 16, 32]
 schedules = ['static', 'guided', 'dynamic']
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
-plot_table(results, "./results/matrix_vec_mult_omp.png")
+plot_table(results, "./results/matrix_vec_mult_omp.png", (10, 12))

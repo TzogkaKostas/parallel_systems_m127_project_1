@@ -37,7 +37,7 @@
 			" -o <num of ops> -s <search percentage> -i <insert percentage>\n"
 
 /* Random ints are less than MAX_KEY */
-const int MAX_KEY = 100;
+const int MAX_KEY = 100000000;
 
 
 /* Struct for list nodes */

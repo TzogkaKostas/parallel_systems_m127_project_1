@@ -1,7 +1,7 @@
 import subprocess
-import matplotlib.pyplot as plt
-from pathlib import Path
-from os.path import abspath
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.plot_functions import plot_table
 
 
 def run_executable(executable, keys, operations, s_ops, i_ops, num_of_threads):
@@ -43,27 +43,13 @@ def run_tests(executables, args_list, num_of_threads_list):
 			results.append([s_ops, num_of_threads, exec_time, exec_time2])
 	
 	return results
-			
-				
-def plot_table(data, filename, display_on_screen=False):
-	plt.figure(figsize=(10, 6))
-	plt.axis('off')
-	plt.table(cellText=data, loc='center', cellLoc='center')
-	fig = plt.figure(1)
-	Path("./results").mkdir(parents=True, exist_ok=True)
-	fig.savefig(filename, dpi=300)
-	if display_on_screen:
-		plt.show()
-	print("Results have been saved to " + abspath(filename))
-
-
 
 
 
 executables = ['./pth_ll_rwl_readers', './pth_ll_rwl_writers']
 args_list = [(1000, 5000000, 0.999, 0.0), (1000, 5000000, 0.95, 0.0), (1000, 5000000, 0.9, 0.0)]
 # args_list = [(1000, 500, 0.999, 0.0), (1000, 500, 0.95, 0.0), (1000, 500, 0.9, 0.0)]
-num_of_threads_list = [1, 2, 4, 8, 16, 32]
+num_of_threads_list = [2, 4, 8, 16, 32]
 
 results = run_tests(executables, args_list, num_of_threads_list)
-plot_table(results, "./results/pth_ll_rwl.png")
+plot_table(results, "./results/pth_ll_rwl.png", (10, 6))

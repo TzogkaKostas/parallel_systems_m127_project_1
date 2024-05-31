@@ -1,8 +1,10 @@
 void initialize_matrix(double *matrix[], int m, int n);
 void initialize_vector(double *vector[], int m);
 void generate_matrix(double matrix[], int m, int n);
+void generate_matrix_rounded(double matrix[], int m, int n, int max);
 void generate_upper_triangular_matrix(double matrix[], int m, int n);
 void generate_vector(double vector[], int m);
+void generate_vector_rounded(double vector[], int m, int max);
 void print_matrix(double matrix[], int m, int n);
 void print_column_vector(double matrix[], int m);
 void print_row_vector(double matrix[], int m);

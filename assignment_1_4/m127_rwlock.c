@@ -38,7 +38,7 @@ int m127_rwlock_rdlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 	pthread_mutex_lock(&m127_rwlock_mutex);
 
 	PRINTF("m127_rwlock_rdlock entry %d\n", my_rank);
-	dump_struct(m127_rwlock, 0);
+	DUMP_STRUCT(m127_rwlock, 0);
 
 	while (m127_rwlock->are_there_any_writers) {
 		m127_rwlock->num_of_waiting_readers++;
@@ -48,7 +48,7 @@ int m127_rwlock_rdlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 
 	m127_rwlock->num_of_readers++;
 
-	dump_struct(m127_rwlock, 1);
+	DUMP_STRUCT(m127_rwlock, 1);
 	PRINTF("m127_rwlock_rdlock exit %d\n", my_rank);
 
 	pthread_mutex_unlock(&m127_rwlock_mutex);
@@ -60,7 +60,7 @@ int m127_rwlock_wrlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 	pthread_mutex_lock(&m127_rwlock_mutex);
 
 	PRINTF("m127_rwlock_wrlock entry %d\n", my_rank);
-	dump_struct(m127_rwlock, 0);
+	DUMP_STRUCT(m127_rwlock, 0);
 
 	while (m127_rwlock->are_there_any_writers || (m127_rwlock->num_of_readers > 0)) {
 		m127_rwlock->num_of_waiting_writers++;
@@ -71,7 +71,7 @@ int m127_rwlock_wrlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 
 	m127_rwlock->are_there_any_writers = 1;
 
-	dump_struct(m127_rwlock, 1);
+	DUMP_STRUCT(m127_rwlock, 1);
 	PRINTF("m127_rwlock_wrlock exit %d\n", my_rank);
 
 	pthread_mutex_unlock(&m127_rwlock_mutex);
@@ -84,7 +84,7 @@ int m127_rwlock_rdunlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 	pthread_mutex_lock(&m127_rwlock_mutex);
 
 	PRINTF("m127_rwlock_rdunlock entry %d\n", my_rank);
-	dump_struct(m127_rwlock, 0);
+	DUMP_STRUCT(m127_rwlock, 0);
 
 	m127_rwlock->num_of_readers--;
 
@@ -94,7 +94,7 @@ int m127_rwlock_rdunlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 		}
 	}
 
-	dump_struct(m127_rwlock, 1);
+	DUMP_STRUCT(m127_rwlock, 1);
 	PRINTF("m127_rwlock_rdunlock exit %d\n", my_rank);
 
 	pthread_mutex_unlock(&m127_rwlock_mutex);	
@@ -106,7 +106,7 @@ int m127_rwlock_wrunlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 	pthread_mutex_lock(&m127_rwlock_mutex);
 
 	PRINTF("m127_rwlock_wrunlock entry %d\n", my_rank);
-	dump_struct(m127_rwlock, 0);
+	DUMP_STRUCT(m127_rwlock, 0);
 
 
 	m127_rwlock->are_there_any_writers = 0;
@@ -130,7 +130,7 @@ int m127_rwlock_wrunlock(m127_rwlock_t *m127_rwlock, int my_rank) {
 
 #endif
 
-	dump_struct(m127_rwlock, 1);
+	DUMP_STRUCT(m127_rwlock, 1);
 	PRINTF("m127_rwlock_wrunlock exit %d\n", my_rank);
 
 	pthread_mutex_unlock(&m127_rwlock_mutex);

@@ -19,6 +19,9 @@ int m127_rwlock_wrunlock(m127_rwlock_t *m127_rwlock, int my_rank);
 
 #if 0
     #define PRINTF(...) printf(__VA_ARGS__)
+    #define DUMP_STRUCT(...) dump_struct(__VA_ARGS__)
+
 #else
-    #define PRINTF(...) 
+    #define PRINTF(...)
+    #define DUMP_STRUCT(...) 
 #endif
