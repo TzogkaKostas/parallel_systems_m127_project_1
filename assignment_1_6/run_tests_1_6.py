@@ -1,6 +1,7 @@
 import subprocess
 import matplotlib.pyplot as plt
 from pathlib import Path
+from os.path import abspath
 
 
 def run_executable(executable, linear_system_size, num_of_threads, use_parallel_algorithm):
@@ -63,6 +64,7 @@ def plot_table(data, filename, display_on_screen=False):
 	fig.savefig(filename, dpi=300)
 	if display_on_screen:
 		plt.show()
+	print("Results have been saved to " + abspath(filename))
 
 
 

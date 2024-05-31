@@ -2,6 +2,7 @@ import subprocess
 import matplotlib.pyplot as plt
 from pathlib import Path
 import os
+from os.path import abspath
 
 def run_executable(executable, m, n, num_of_threads, schedule):
 	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
@@ -41,8 +42,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 				os.environ["OMP_SCHEDULE"] = schedule
 				output_pthreads = run_executable(executables[0], m, n, num_of_threads, schedule)
 				num_of_threads, rows_M, rows_N, execution_time, scheduling_type = parse_output(output_pthreads.splitlines())
-
-				# print(scheduling_type)
+				print(execution_time, "secs")
 
 				results.append([rows_M, rows_N, num_of_threads, schedule, execution_time])
 	
@@ -58,6 +58,7 @@ def plot_table(data, filename, display_on_screen=False):
 	fig.savefig(filename, dpi=300)
 	if display_on_screen:
 		plt.show()
+	print("Results have been saved to " + abspath(filename))
 
 
 
@@ -69,5 +70,4 @@ num_of_threads_list = [2, 4, 8, 16, 32]
 schedules = ['static', 'guided', 'dynamic']
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
-print(results)
 plot_table(results, "./results/matrix_vec_mult_omp.png")

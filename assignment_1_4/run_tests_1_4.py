@@ -1,6 +1,7 @@
 import subprocess
 import matplotlib.pyplot as plt
 from pathlib import Path
+from os.path import abspath
 
 
 def run_executable(executable, keys, operations, s_ops, i_ops, num_of_threads):
@@ -33,10 +34,11 @@ def run_tests(executables, args_list, num_of_threads_list):
 		for num_of_threads in num_of_threads_list:
 			output_readers = run_executable(executables[0], keys, operations, s_ops, i_ops, num_of_threads)
 			exec_time = parse_output(output_readers.splitlines())
+			print(exec_time, "secs")
 
 			output_writers = run_executable(executables[1], keys, operations, s_ops, i_ops, num_of_threads)
 			exec_time2 = parse_output(output_writers.splitlines())
-			# exec_time2 = 0
+			print(exec_time2, "secs")
 
 			results.append([s_ops, num_of_threads, exec_time, exec_time2])
 	
@@ -52,6 +54,7 @@ def plot_table(data, filename, display_on_screen=False):
 	fig.savefig(filename, dpi=300)
 	if display_on_screen:
 		plt.show()
+	print("Results have been saved to " + abspath(filename))
 
 
 

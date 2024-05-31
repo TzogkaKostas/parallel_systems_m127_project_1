@@ -1,6 +1,7 @@
 import subprocess
 import matplotlib.pyplot as plt
 from pathlib import Path
+from os.path import abspath
 
 
 def run_executable(executable, m, n, p, num_of_threads):
@@ -40,6 +41,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list):
 		for num_of_threads in num_of_threads_list:
 			output_pthreads = run_executable(executables[0], m, n, p, num_of_threads)
 			threads, size_M, size_N, size_P, execution_time = parse_output(output_pthreads.splitlines())
+			print(execution_time, "secs")
 
 			results.append([m, n, p, num_of_threads, execution_time])
 	
@@ -55,6 +57,7 @@ def plot_table(data, filename, display_on_screen=False):
 	fig.savefig(filename, dpi=300)
 	if display_on_screen:
 		plt.show()
+	print("Results have been saved to " + abspath(filename))
 
 
 
@@ -69,5 +72,4 @@ matrix_sizes = [(1000, 1000, 2)]
 num_of_threads_list = [1, 2, 4 , 8]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
-print(results)
 plot_table(results, "./results/matrix_mult_pthreads.png")
