@@ -52,4 +52,4 @@ args_list = [(1000, 5000000, 0.999, 0.0), (1000, 5000000, 0.95, 0.0), (1000, 500
 num_of_threads_list = [2, 4, 8, 16, 32]
 
 results = run_tests(executables, args_list, num_of_threads_list)
-plot_table(results, "./results/pth_ll_rwl.png", (10, 6))
+plot_table(results, "./output/assignment_1_4.png", (10, 6))

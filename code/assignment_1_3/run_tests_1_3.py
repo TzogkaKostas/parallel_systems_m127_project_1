@@ -56,4 +56,4 @@ num_of_threads_list = [2, 4, 8, 16, 32]
 schedules = ['static', 'guided', 'dynamic']
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
-plot_table(results, "./results/matrix_vec_mult_omp.png", (10, 12))
+plot_table(results, "./output/assignment_1_3.png", (10, 12))

@@ -60,4 +60,4 @@ num_of_threads_list = [1, 2, 4, 8]
 
 
 results = run_tests(executables, iterations_list, num_of_threads_list)
-plot_table(results, "./results/calculate_sum.png", (10, 6))
+plot_table(results, "./output/assignment_1_5.png", (10, 6))

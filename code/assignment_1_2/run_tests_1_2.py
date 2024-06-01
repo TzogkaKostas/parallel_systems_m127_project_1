@@ -60,4 +60,4 @@ matrix_sizes = [(1000, 1000, 2)]
 num_of_threads_list = [1, 2, 4 , 8]
 
 results = run_tests(executables, matrix_sizes, num_of_threads_list)
-plot_table(results, "./results/matrix_mult_pthreads.png", (10, 8))
+plot_table(results, "./output/assignment_1_2.png", (10, 8))

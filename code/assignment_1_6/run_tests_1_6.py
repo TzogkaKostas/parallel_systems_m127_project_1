@@ -62,4 +62,4 @@ linear_system_sizes = [3]
 num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(executables, linear_system_sizes, num_of_threads_list)
-plot_table(results, "./results/gauss_elimination.png", (10, 6))
+plot_table(results, "./output/assignment_1_6.png", (10, 6))
