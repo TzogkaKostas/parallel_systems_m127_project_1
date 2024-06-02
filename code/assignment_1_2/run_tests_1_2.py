@@ -43,14 +43,15 @@ def run_experiments(executable, m, n, p, num_of_threads):
 		threads, size_M, size_N, size_P, exec_time_i = parse_output(output.splitlines())
 		exec_times.append(exec_time_i)
 
-	exec_time = sum(exec_times)/len(exec_times)
+	avg_exec_time = sum(exec_times)/len(exec_times)
 
-	return exec_time
+	return avg_exec_time
 
 def run_tests(executables, matrix_sizes, num_of_threads_list):
 	results = [['m', 'n', 'p', 'Threads', 
 			 	'Execution Time', 'Speedup', 'Efficiency',
 				'Execution Time - false sharing', 'Speedup - false sharing', 'Efficiency - false sharing']]
+	
 	for (m, n, p) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
 			exec_time = run_experiments(executables[0], m, n, p, num_of_threads)
