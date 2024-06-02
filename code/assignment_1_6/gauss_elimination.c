@@ -70,10 +70,10 @@ void gauss_elimination_omp(double *matrix_A, double *vector_x , double *vector_b
 	int i, j, k;
 	double ratio;
 
+ 	#pragma omp parallel num_threads(num_of_threads) default(none) \
+			private(i, j, k, ratio) shared(matrix_A, vector_x, vector_b, size)
 	for (i = 0; i < size - 1; i++) {
-#	 	pragma omp parallel for num_threads(num_of_threads) default(none) \
-		private(j, k, ratio) shared(matrix_A, vector_x, vector_b, size, i) \
-		schedule(dynamic, 1)
+		#pragma omp for schedule(static, 1)
 		for (j = i + 1; j < size; j++) {
 			ratio = matrix_A[j*size + i]/matrix_A[i*size + i];
 			for (k = i; k < size; k++)
@@ -86,10 +86,17 @@ void gauss_elimination_omp(double *matrix_A, double *vector_x , double *vector_b
 void back_substitution_omp(double *matrix_A, double *vector_x , double *vector_b, int size, int num_of_threads) {
 	int row, col;
 
-	for (row = size-1; row >= 0; row--) {
+ 	#pragma omp parallel num_threads(num_of_threads) default(none) \
+			private(row, col) shared(matrix_A, vector_x, vector_b, size)
+	for (row = size - 1; row >= 0; row--) {
+		#pragma omp single
 		vector_x[row] = vector_b[row];
-		for (col = row+1; col < size; col++)
+
+		#pragma omp for
+		for (col = row + 1; col < size; col++)
 			vector_x[row] -= matrix_A[row*size + col]*vector_x[col];
+
+		#pragma omp single
 		vector_x[row] /= matrix_A[row*size + row];
 	}
 }
@@ -110,10 +117,6 @@ int main(int argc, char* argv[]) {
                             &num_of_threads) != 0)
 		return 1;
 
-	// double matrix_A[9] = {2, -3, 0, 4, -5, 1, 2, -1, -3};
-	// double vector_b[3] = {3, 7, 5};
-	// double vector_x[3] = {0, 0, 0};
-
 	initialize_matrix(&matrix_A, linear_system_size, linear_system_size);
 	initialize_vector(&vector_x, linear_system_size);
 	initialize_vector(&vector_b, linear_system_size);
@@ -121,9 +124,9 @@ int main(int argc, char* argv[]) {
 	generate_matrix_rounded(matrix_A, linear_system_size, linear_system_size, 10);
 	generate_vector_rounded(vector_b, linear_system_size, 10);
 
-	print_matrix(matrix_A, linear_system_size, linear_system_size);
-	print_column_vector(vector_x, linear_system_size);
-	print_column_vector(vector_b, linear_system_size);
+	// print_matrix(matrix_A, linear_system_size, linear_system_size);
+	// print_column_vector(vector_x, linear_system_size);
+	// print_column_vector(vector_b, linear_system_size);
 
 	GET_TIME(start);
     if (use_parallel_algorithm) {
@@ -134,9 +137,9 @@ int main(int argc, char* argv[]) {
     }
 	GET_TIME(finish);
 
-	print_matrix(matrix_A, linear_system_size, linear_system_size);
-	print_column_vector(vector_x, linear_system_size);
-	print_column_vector(vector_b, linear_system_size);
+	// print_matrix(matrix_A, linear_system_size, linear_system_size);
+	// print_column_vector(vector_x, linear_system_size);
+	// print_column_vector(vector_b, linear_system_size);
 	printf("Execution time:%f seconds\n", finish - start);
 
 	return 0;
