@@ -6,7 +6,7 @@
 #include "../common/matrix_functions.h"
 #include <omp.h>
 
-#define HELP_MESSAGE "Usage: %s -m <rows> -n <columns> -t <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -m <Rows> -n <Columns> -t <Number of threads>\n"
 
 
 int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_of_threads) {

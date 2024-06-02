@@ -4,7 +4,7 @@
 #include "../common/timer.h"
 #include <pthread.h>
 
-#define HELP_MESSAGE "Usage: %s -i <iterations> -p <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -i <Iterations> -p <Number of threads>\n"
 
 
 int num_of_threads;

@@ -14,7 +14,7 @@
 #ifdef MONTE_CARLO_PI
 	#define HELP_MESSAGE "Usage: %s -n <number of points>\n"
 #else
-	#define HELP_MESSAGE "Usage: %s -n <number of points> -p <number of threads>\n"
+	#define HELP_MESSAGE "Usage: %s -n <number of points> -p <Number of threads>\n"
 #endif
 
 

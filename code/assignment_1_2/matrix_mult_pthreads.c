@@ -6,7 +6,7 @@
 #include "../common/timer.h"
 #include "../common/matrix_functions.h"
 
-#define HELP_MESSAGE "Usage: %s -m <rows of A> -n <columns of A and and rows of B> -p <columns of B> -t <number of threads>\n"
+#define HELP_MESSAGE "Usage: %s -m <Rows of A> -n <Columns of A and and rows of B> -p <Columns of B> -t <Number of threads>\n"
 
 int num_of_threads, size_M, size_N, size_P;
 double *matrix_A = NULL, *matrix_B = NULL, *matrix_C = NULL;

@@ -6,7 +6,7 @@
 #include <pthread.h>
 
 
-#define HELP_MESSAGE "Usage: %s -n <Linear System size> [-p <Use of Parallel algorithm> -t <number of threads>]\n"
+#define HELP_MESSAGE "Usage: %s -n <Linear System size> [-p <Use of Parallel algorithm> -t <Number of threads>]\n"
 
 
 int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algorithm, int *_num_of_threads) {
@@ -25,9 +25,6 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algor
 			*_num_of_threads = atoi(argv[i+1]);
 		}
 	}
-
-	printf("Linear System size:%d\nNumber of Threads:%d\nAlgorithm:%s\n", 
-			*_size, *_num_of_threads, *_use_parallel_algorithm  ? "Parallel" : "Serial");
 
 	if (*_size <= 0 || (*_use_parallel_algorithm && *_num_of_threads <= 0) ) {
 		printf(HELP_MESSAGE, argv[0]);
