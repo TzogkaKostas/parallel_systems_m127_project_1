@@ -63,7 +63,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 g_executables = ['./matrix_vec_mult_omp']
 g_matrix_sizes = [(10000, 1000), (20000, 2000), (30000, 3000), (40000, 4000)]
 g_num_of_threads_list = [2, 4, 8, 16, 32]
-g_schedules = ['static', 'guided', 'dynamic']
+g_schedules = ['static,1', 'guided', 'dynamic,1']
 
 results = run_tests(g_executables, g_matrix_sizes, g_num_of_threads_list, g_schedules)
 plot_table(results, "./output/assignment_1_3.png", (10, 12))
