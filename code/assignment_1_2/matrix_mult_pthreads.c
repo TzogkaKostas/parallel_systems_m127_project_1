@@ -93,17 +93,19 @@ int main(int argc, char* argv[]) {
 	if (parse_arguments(argc, argv, &size_M, &size_N, &size_P, &num_of_threads) != 0)
 		return 1;
 
+	GET_TIME(start);
 	initialize_matrix(&matrix_A, size_M, size_N);
 	initialize_matrix(&matrix_B, size_N, size_P);
 	initialize_matrix(&matrix_C, size_M, size_P);
 
 	generate_matrix(matrix_A, size_M, size_N);
 	generate_matrix(matrix_B, size_N, size_P);
+	GET_TIME(finish);
+	printf("Initialization time: %f seconds\n", finish - start);
+
 
 	GET_TIME(start);
-
 	matrix_multiplication_pthreads(matrix_A, matrix_B, matrix_C);
-
 	GET_TIME(finish);
 
 	// print_matrix(matrix_A, size_M, size_N);

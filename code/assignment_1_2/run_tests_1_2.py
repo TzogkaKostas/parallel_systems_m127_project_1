@@ -1,13 +1,14 @@
 import subprocess
 import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common.plot_functions import plot_table
+from common.plot_functions import *
 
 
-def run_executable(executable, m, n, p, num_of_threads):
+def run_executable(executable, m, n, p, num_of_threads, attempt):
 	arguments = ['-m', str(m), '-n', str(n), '-p', str(p), '-t', str(num_of_threads)]
 
-	print(executable, ' '.join(arguments))
+	if attempt == 0:
+		print(executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
 
 	if result.returncode != 0:
@@ -35,29 +36,51 @@ def parse_output(splitlines):
 
 	return num_of_threads, size_M, size_N, size_P, execution_time
 
+def run_experiments(executable, m, n, p, num_of_threads):
+	exec_times = []
+	for i in range(g_REPEATS):
+		output = run_executable(executable, m, n, p, num_of_threads, i)
+		threads, size_M, size_N, size_P, exec_time_i = parse_output(output.splitlines())
+		exec_times.append(exec_time_i)
+
+	exec_time = sum(exec_times)/len(exec_times)
+
+	return exec_time
+
 def run_tests(executables, matrix_sizes, num_of_threads_list):
-	results = [['m', 'n', 'p', 'Threads', 'Execution Time']]
+	results = [['m', 'n', 'p', 'Threads', 
+			 	'Execution Time', 'Speedup', 'Efficiency',
+				 'Execution Time - false sharing', 'Speedup - false sharing', 'Efficiency - false sharing']]
 	for (m, n, p) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
-			output_pthreads = run_executable(executables[0], m, n, p, num_of_threads)
-			threads, size_M, size_N, size_P, execution_time = parse_output(output_pthreads.splitlines())
-			print(execution_time, "secs")
+			exec_time = run_experiments(executables[0], m, n, p, num_of_threads)
+			print_execution_time(exec_time)
 
-			results.append([m, n, p, num_of_threads, execution_time])
+			exec_time2 = run_experiments(executables[1], m, n, p, num_of_threads)
+			print_execution_time(exec_time2)
+			if num_of_threads == 1:
+				serial_time, serial_time2 = exec_time, exec_time2
+
+			speedup = serial_time/exec_time
+			efficiency = speedup/num_of_threads
+
+			speedup2 = serial_time2/exec_time2
+			efficiency2 = speedup2/num_of_threads
+
+			results.append([m, n, p, num_of_threads, exec_time, speedup, efficiency, exec_time2, speedup2, efficiency2])
 	
 	return results
 
 
 
 
-
-executables = ['./matrix_mult_pthreads']
-matrix_sizes = [(8000, 8000, 80), (8000, 8000, 1), (8000, 8000, 2), (8000, 8000, 4), (8000, 8000, 8),
+g_executables = ['./matrix_mult_pthreads', './false_sharing_matrix_mult_pthreads']
+g_matrix_sizes = [(8000, 8000, 80), (8000, 8000, 1), (8000, 8000, 2), (8000, 8000, 4), (8000, 8000, 8),
 				 (8, 8000000, 1), (8, 8000000, 2), (8, 8000000, 4), (8, 8000000, 8)]
-num_of_threads_list = [1, 2, 4, 8]
+g_num_of_threads_list = [1, 2, 4, 8]
 
-matrix_sizes = [(1000, 1000, 2)]
-num_of_threads_list = [1, 2, 4 , 8]
+# g_matrix_sizes = [(1000, 1000, 2)]
+# g_num_of_threads_list = [1, 2, 4 , 8]
 
-results = run_tests(executables, matrix_sizes, num_of_threads_list)
+results = run_tests(g_executables, g_matrix_sizes, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_2.png", (10, 8))

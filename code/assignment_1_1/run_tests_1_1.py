@@ -1,12 +1,16 @@
 import subprocess
 import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common.plot_functions import plot_table
+from common.plot_functions import *
 
-def run_executable(executable, iterations, num_of_threads):
+
+
+def run_executable(executable, iterations, num_of_threads, attempt):
 	arguments = ['-n', str(iterations), '-p', str(num_of_threads)]
 
-	print(executable, ' '.join(arguments))
+	if attempt == 0:
+		print(executable, ' '.join(arguments))
+
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
 
 	if result.returncode != 0:
@@ -31,6 +35,19 @@ def parse_output(splitlines):
 
 	return num_of_threads, num_of_points, estimated_PI, execution_time
 
+def run_experiments(executable, num_of_points, num_of_threads):
+	exec_times = []
+	for i in range(g_REPEATS):
+		output_serial = run_executable(executable, num_of_points, num_of_threads, i)
+		threads, points, estimated_PI, exec_time_i = parse_output(output_serial.splitlines())
+		exec_times.append(exec_time_i)
+
+	exec_time = sum(exec_times)/len(exec_times)
+
+	return exec_time
+
+
+
 def run_tests(executables, num_of_points_list, num_of_threads_list):
 	results = [['Number of Points', 'Threads',
 				'Execution Time - Serial', 
@@ -39,25 +56,21 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 	for num_of_points in num_of_points_list:
 		for num_of_threads in num_of_threads_list:
 			if num_of_threads == 1:
-				output_serial = run_executable(executables[0], num_of_points, num_of_threads)
-				threads, points, estimated_PI, exec_time = parse_output(output_serial.splitlines())
-				print(exec_time, "secs")
+				serial_exec_time = run_experiments(executables[0], num_of_points, num_of_threads)
+				print_execution_time(serial_exec_time)
 
-			output_pthreads = run_executable(executables[1], num_of_points, num_of_threads)
-			threads2, points2, estimated_PI2, exec_time2 = parse_output(output_pthreads.splitlines())
-			print(exec_time2, "secs")
-			speedup2 = exec_time/exec_time2
+			exec_time2 = run_experiments(executables[1], num_of_points, num_of_threads)
+			print_execution_time(exec_time2)
+			speedup2 = serial_exec_time/exec_time2
 			efficiency2 = speedup2/num_of_threads
 
-			output_omp = run_executable(executables[2], num_of_points, num_of_threads)
-			threads3, points3, estimated_PI3, exec_time3 = parse_output(output_omp.splitlines())
-			print(exec_time2, "secs")
-			speedup3 = exec_time/exec_time3
+			exec_time3 = run_experiments(executables[2], num_of_points, num_of_threads)
+			print_execution_time(exec_time3)
+			speedup3 = serial_exec_time/exec_time3
 			efficiency3 = speedup3/num_of_threads
 
-
 			results.append([num_of_points, num_of_threads,
-				   			str(exec_time),
+				   			str(serial_exec_time),
 				   			str(exec_time2), str(speedup2), str(efficiency2),
 				   			str(exec_time3), str(speedup3), str(efficiency3)])
 	
@@ -65,10 +78,12 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 
 
 
+g_executables = ['./monte_carlo_pi', './monte_carlo_pi_pthreads', './monte_carlo_pi_omp']
+g_num_of_points_list = [100000000*(10**i) for i in range(2)]
+g_num_of_threads_list = [1, 2, 4, 8, 16, 32]
 
-executables = ['./monte_carlo_pi', './monte_carlo_pi_pthreads', './monte_carlo_pi_omp']
-num_of_points_list = [10000000*(10**i) for i in range(3)]
-num_of_threads_list = [1, 2, 4, 8]
+# g_num_of_points_list = [10000*(10**i) for i in range(2)]
+# g_num_of_threads_list = [1, 2]
 
-results = run_tests(executables, num_of_points_list, num_of_threads_list)
-plot_table(results, "./output/assignment_1_1.png", (10, 6))
+results = run_tests(g_executables, g_num_of_points_list, g_num_of_threads_list)
+plot_table(results, "./output/assignment_1_1.png", (8, 6))

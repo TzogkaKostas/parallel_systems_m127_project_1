@@ -2,10 +2,18 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from os.path import abspath
 
+g_REPEATS = 5
+
+def print_execution_time(execution_time):
+	print("Average execution time:", round(execution_time, 6), "secs")
+
+
 def plot_table(data, filename, figsize, display_on_screen=False):
+	rounded_data = [[round(value, 6) if isinstance(value, float) else value for value in experiment] for experiment in data]
+
 	plt.figure(figsize=figsize)
 	plt.axis('off')
-	plt.table(cellText=data, loc='center', cellLoc='center')
+	plt.table(cellText=rounded_data, loc='center', cellLoc='center')
 	fig = plt.figure(1)
 	Path("./output").mkdir(parents=True, exist_ok=True)
 	fig.savefig(filename, dpi=300)

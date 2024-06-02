@@ -1,12 +1,13 @@
 import subprocess
 import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common.plot_functions import plot_table
+from common.plot_functions import *
 
-def run_executable(executable, m, n, num_of_threads, schedule):
+def run_executable(executable, m, n, num_of_threads, schedule, attempt):
 	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
 
-	print('export OMP_SCHEDULE="' + schedule + '"; ', executable, ' '.join(arguments))
+	if attempt == 0:
+		print('export OMP_SCHEDULE="' + schedule + '"; ', executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
 
 	if result.returncode != 0:
@@ -33,27 +34,36 @@ def parse_output(splitlines):
 
 	return num_of_threads, rows_M, rows_N, execution_time, scheduling_type
 
+def run_experiments(executable, m, n, num_of_threads, schedule):
+	exec_times = []
+	for i in range(g_REPEATS):
+		output_pthreads = run_executable(executable, m, n, num_of_threads, schedule, i)
+		threads, rows_M, rows_N, exec_time_i, scheduling_type = parse_output(output_pthreads.splitlines())
+		exec_times.append(exec_time_i)
+
+	exec_time = sum(exec_times)/len(exec_times)
+
+	return exec_time
+
 def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 	results = [['m', 'n', 'Threads', 'Schedule Type', 'Execution Time']]
 	for (m, n) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
 			for schedule in schedules:
 				os.environ["OMP_SCHEDULE"] = schedule
-				output_pthreads = run_executable(executables[0], m, n, num_of_threads, schedule)
-				num_of_threads, rows_M, rows_N, execution_time, scheduling_type = parse_output(output_pthreads.splitlines())
-				print(execution_time, "secs")
+				exec_time = run_experiments(executables[0], m, n, num_of_threads, schedule)
+				print_execution_time(exec_time)
 
-				results.append([rows_M, rows_N, num_of_threads, schedule, execution_time])
+				results.append([m, n, num_of_threads, schedule, exec_time])
 	
 	return results
 
 
 
+g_executables = ['./matrix_vec_mult_omp']
+g_matrix_sizes = [(10000, 1000), (20000, 2000), (30000, 3000), (40000, 4000)]
+g_num_of_threads_list = [2, 4, 8, 16, 32]
+g_schedules = ['static', 'guided', 'dynamic']
 
-executables = ['./matrix_vec_mult_omp']
-matrix_sizes = [(10000, 1000), (20000, 2000), (30000, 3000), (40000, 4000)]
-num_of_threads_list = [2, 4, 8, 16, 32]
-schedules = ['static', 'guided', 'dynamic']
-
-results = run_tests(executables, matrix_sizes, num_of_threads_list, schedules)
+results = run_tests(g_executables, g_matrix_sizes, g_num_of_threads_list, g_schedules)
 plot_table(results, "./output/assignment_1_3.png", (10, 12))

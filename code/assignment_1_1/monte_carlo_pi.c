@@ -66,7 +66,7 @@ int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *n
  * Get a random number between -1 and 1
  */
 double get_random_number(unsigned *seed) {
-	return my_drand(seed)*2 - 1;
+	return rand_r(seed)*2 - 1;
 }
 
 double get_square_distance(double point_x, double point_y) {

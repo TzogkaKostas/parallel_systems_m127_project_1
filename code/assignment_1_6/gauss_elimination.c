@@ -73,10 +73,10 @@ void gauss_elimination_omp(double *matrix_A, double *vector_x , double *vector_b
 	int i, j, k;
 	double ratio;
 
-# 	pragma omp parallel for num_threads(num_of_threads) default(none) \
-		private(i, j, k, ratio) shared(matrix_A, vector_x, vector_b, size) \
-		// schedule(dynamic, 1)
 	for (i = 0; i < size - 1; i++) {
+#	 	pragma omp parallel for num_threads(num_of_threads) default(none) \
+		private(j, k, ratio) shared(matrix_A, vector_x, vector_b, size, i) \
+		schedule(dynamic, 1)
 		for (j = i + 1; j < size; j++) {
 			ratio = matrix_A[j*size + i]/matrix_A[i*size + i];
 			for (k = i; k < size; k++)
