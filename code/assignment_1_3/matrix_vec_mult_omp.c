@@ -67,7 +67,7 @@ void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 	int i, j;
 	double sum;
 
-# 	pragma omp parallel for num_threads(num_of_threads) default(none) \
+ 	#pragma omp parallel for num_threads(num_of_threads) default(none) \
 		private(i, j, sum) shared(matrix_A, vector_x, vector_y, m, n) \
 		schedule(runtime)
 	for (i = 0; i < m; i++) {

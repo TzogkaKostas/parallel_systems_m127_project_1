@@ -41,9 +41,9 @@ def run_experiments(executable, m, n, num_of_threads, schedule):
 		threads, rows_M, rows_N, exec_time_i, scheduling_type = parse_output(output_pthreads.splitlines())
 		exec_times.append(exec_time_i)
 
-	exec_time = sum(exec_times)/len(exec_times)
+	avg_exec_time = sum(exec_times)/len(exec_times)
 
-	return exec_time
+	return avg_exec_time
 
 def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 	results = [['m', 'n', 'Threads', 'Schedule Type', 'Execution Time']]
