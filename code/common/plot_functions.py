@@ -5,7 +5,7 @@ from os.path import abspath
 g_REPEATS = 5
 
 def print_execution_time(execution_time):
-	print("Average execution time:", round(execution_time, 6), "secs")
+	print("Avg time of %d executions: %f secs" % (g_REPEATS, round(execution_time, 6)))
 
 
 def plot_table(data, filename, figsize, display_on_screen=False):
