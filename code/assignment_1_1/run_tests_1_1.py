@@ -42,9 +42,9 @@ def run_experiments(executable, num_of_points, num_of_threads):
 		threads, points, estimated_PI, exec_time_i = parse_output(output_serial.splitlines())
 		exec_times.append(exec_time_i)
 
-	exec_time = sum(exec_times)/len(exec_times)
+	avg_exec_time = sum(exec_times)/len(exec_times)
 
-	return exec_time
+	return avg_exec_time
 
 
 
@@ -53,11 +53,16 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 				'Execution Time - Serial', 
 				'Execution Time - Pthreads', 'Speedup - Pthreads', 'Efficiency - Pthreads',
 				'Execution Time - OpenMP', 'Speedup - OpenMP', 'Efficiency - OpenMP']]
+	
+	serial_exec_time = 0
 	for num_of_points in num_of_points_list:
 		for num_of_threads in num_of_threads_list:
 			if num_of_threads == 1:
-				serial_exec_time = run_experiments(executables[0], num_of_points, num_of_threads)
-				print_execution_time(serial_exec_time)
+				exec_time = run_experiments(executables[0], num_of_points, num_of_threads)
+				print_execution_time(exec_time)
+				serial_exec_time = exec_time
+			else:
+				exec_time = 0
 
 			exec_time2 = run_experiments(executables[1], num_of_points, num_of_threads)
 			print_execution_time(exec_time2)
@@ -70,7 +75,7 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 			efficiency3 = speedup3/num_of_threads
 
 			results.append([num_of_points, num_of_threads,
-				   			str(serial_exec_time),
+				   			str(exec_time),
 				   			str(exec_time2), str(speedup2), str(efficiency2),
 				   			str(exec_time3), str(speedup3), str(efficiency3)])
 	
@@ -83,7 +88,7 @@ g_num_of_points_list = [100000000*(10**i) for i in range(2)]
 g_num_of_threads_list = [1, 2, 4, 8, 16, 32]
 
 # g_num_of_points_list = [10000*(10**i) for i in range(2)]
-# g_num_of_threads_list = [1, 2]
+# g_num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(g_executables, g_num_of_points_list, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_1.png", (8, 6))

@@ -140,7 +140,7 @@ long long int monte_carlo_circle_points_omp() {
 
 	g_points_per_thread = g_num_of_points/(double)g_num_of_threads;
 
-	# pragma omp parallel reduction (+: g_circle_points) num_threads(g_num_of_threads) 
+	#pragma omp parallel reduction (+: g_circle_points) num_threads(g_num_of_threads) 
 	{
 		_monte_carlo_circle_points_omp((void*)(long)omp_get_thread_num());
 	}
