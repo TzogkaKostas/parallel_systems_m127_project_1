@@ -39,9 +39,9 @@ def run_experiments(executable, iterations, num_of_threads):
 		threads, num_of_iters, total_sum, exec_time_i = parse_output(output_mutex.splitlines())
 		exec_times.append(exec_time_i)
 
-	exec_time = sum(exec_times)/len(exec_times)
+	avg_exec_time = sum(exec_times)/len(exec_times)
 
-	return exec_time
+	return avg_exec_time
 
 def run_tests(executables, iterations_list, num_of_threads_list):
 	results = [['Iterations', 'Threads', 'Execution Time using Mutexes', 'Execution Time using fatomic']]
