@@ -3,7 +3,7 @@
 #include <string.h>
 #include "../common/timer.h"
 #include "../common/matrix_functions.h"
-#include <pthread.h>
+#include <omp.h>
 
 
 #define HELP_MESSAGE "Usage: %s -n <Array size> [-p <Use of Parallel algorithm> -t <Number of threads>]\n"
@@ -37,106 +37,190 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algor
 	return 0;
 }
 
-void gauss_elimination(double *matrix_A, double *vector_x , double *vector_b, int size) {
+int sort_validation(double *array, int array_size) {
+	int i;
+
+	for (i=0; i < array_size - 1; i++) {
+		if (array[i] > array[i + 1])
+			return 0;
+	}
+
+	return 1;
+}
+
+void merge_omp(double *array, int left, int mid, int right) {
+	int size_left, size_right;
+	size_left = mid - left + 1;
+	size_right = right - mid;
+
+	double array_left[size_left];
+	double array_right[size_right];
+
+	copy_array(array_left, array, left, size_left);
+	copy_array(array_right, array, mid + 1, size_right);
+
+	printf("merge: left: %d\n", left);
+	printf("merge: mid: %d\n", mid);
+	printf("merge: right: %d\n", right);
+
+	printf("size left: %d\n", size_left);
+	printf("size right:%d\n", size_right);
+
+	print_row_vector(array_left, size_left);
+	print_row_vector(array_right, size_right);
+
 	int i, j, k;
-	double ratio;
-	for (i = 0; i < size - 1; i++) {
-		for (j = i + 1; j < size; j++) {
-			ratio = matrix_A[j*size + i]/matrix_A[i*size + i];
-			for (k = i; k < size; k++)
-				matrix_A[j*size + k] -= (ratio*matrix_A[i*size + k]);
-			vector_b[j] -= (ratio*vector_b[i]);
+	for (i=0, j=0, k=left; i < size_left && j < size_right; k++) {
+		if (array_left[i] < array_right[j]) {
+			array[k] = array_left[i];
+			i++;
+		}
+		else {
+			array[k] = array_right[j];
+			j++;
 		}
 	}
-}
 
-void back_substitution(double *matrix_A, double *vector_x , double *vector_b, int size) {
-	int row, col;
+	print_row_vector(array, size_left + size_right);
 
-	for (row = size-1; row >= 0; row--) {
-		vector_x[row] = vector_b[row];
-		for (col = row+1; col < size; col++)
-			vector_x[row] -= matrix_A[row*size + col]*vector_x[col];
-		vector_x[row] /= matrix_A[row*size + row];
+	for (; i < size_left; i++, k++) {
+		array[k] = array_left[i];
 	}
+
+	print_row_vector(array, size_left + size_right);
+
+	for (; j < size_right; j++, k++) {
+		array[k] = array_right[j];
+	}
+
+	print_row_vector(array, size_left + size_right);
 }
 
-void solve_linear_system(double *matrix_A, double *vector_x , double *vector_b, int size) {
-	gauss_elimination(matrix_A, vector_x, vector_b, size);
-	back_substitution(matrix_A, vector_x, vector_b, size);
+void merge_sort_omp(double *array, int left, int right) {
+	if (left < right) {
+		int mid = left + (right - left)/2;
+		printf("sort: left: %d\n", left);
+		printf("sort: mid: %d\n", mid);
+		printf("sort: right: %d\n\n", right);
+
+		merge_sort(array, left, mid);
+		printf("sort2\n");
+		merge_sort(array, mid + 1, right);
+		printf("sort2.2\n");
+
+		merge(array, left, mid, right);
+	}
+
 }
 
-void gauss_elimination_omp(double *matrix_A, double *vector_x , double *vector_b, int size, int num_of_threads) {
+void copy_array(double *dest, double *source, int from, int to) {
+	for (int i=0; i < to; i++)
+		dest[i] = source[i + from];
+}
+
+void merge(double *array, int left, int mid, int right) {
+	int size_left, size_right;
+	size_left = mid - left + 1;
+	size_right = right - mid;
+
+	double array_left[size_left];
+	double array_right[size_right];
+
+	copy_array(array_left, array, left, size_left);
+	copy_array(array_right, array, mid + 1, size_right);
+
+	printf("merge: left: %d\n", left);
+	printf("merge: mid: %d\n", mid);
+	printf("merge: right: %d\n", right);
+
+	printf("size left: %d\n", size_left);
+	printf("size right:%d\n", size_right);
+
+	print_row_vector(array_left, size_left);
+	print_row_vector(array_right, size_right);
+
 	int i, j, k;
-	double ratio;
-
-	for (i = 0; i < size - 1; i++) {
-#	 	pragma omp parallel for num_threads(num_of_threads) default(none) \
-		private(j, k, ratio) shared(matrix_A, vector_x, vector_b, size, i) \
-		schedule(dynamic, 1)
-		for (j = i + 1; j < size; j++) {
-			ratio = matrix_A[j*size + i]/matrix_A[i*size + i];
-			for (k = i; k < size; k++)
-				matrix_A[j*size + k] -= (ratio*matrix_A[i*size + k]);
-			vector_b[j] -= (ratio*vector_b[i]);
+	for (i=0, j=0, k=left; i < size_left && j < size_right; k++) {
+		if (array_left[i] < array_right[j]) {
+			array[k] = array_left[i];
+			i++;
+		}
+		else {
+			array[k] = array_right[j];
+			j++;
 		}
 	}
-}
 
-void back_substitution_omp(double *matrix_A, double *vector_x , double *vector_b, int size, int num_of_threads) {
-	int row, col;
+	print_row_vector(array, size_left + size_right);
 
-	for (row = size-1; row >= 0; row--) {
-		vector_x[row] = vector_b[row];
-		for (col = row+1; col < size; col++)
-			vector_x[row] -= matrix_A[row*size + col]*vector_x[col];
-		vector_x[row] /= matrix_A[row*size + row];
+	for (; i < size_left; i++, k++) {
+		array[k] = array_left[i];
 	}
+
+	print_row_vector(array, size_left + size_right);
+
+	for (; j < size_right; j++, k++) {
+		array[k] = array_right[j];
+	}
+
+	print_row_vector(array, size_left + size_right);
 }
 
-void solve_linear_system_omp(double *matrix_A, double *vector_x , double *vector_b, int size, int num_of_threads) {
-	gauss_elimination_omp(matrix_A, vector_x, vector_b, size, num_of_threads);
-	back_substitution_omp(matrix_A, vector_x, vector_b, size, num_of_threads);
+void merge_sort(double *array, int left, int right) {
+	if (left < right) {
+		int mid = left + (right - left)/2;
+		printf("sort: left: %d\n", left);
+		printf("sort: mid: %d\n", mid);
+		printf("sort: right: %d\n\n", right);
+
+		merge_sort(array, left, mid);
+		printf("sort2\n");
+		merge_sort(array, mid + 1, right);
+		printf("sort2.2\n");
+
+		merge(array, left, mid, right);
+	}
+
 }
+
 
 int main(int argc, char* argv[]) {
 	double start, finish;
-	double *matrix_A = NULL, *vector_x = NULL, *vector_b = NULL;
-    int linear_system_size = 0;
+	double *array = NULL;
+    int array_size = 0;
     int use_parallel_algorithm = 0;
     int num_of_threads = 0;
 
-	if (parse_arguments(argc, argv, &linear_system_size, &use_parallel_algorithm,
+	if (parse_arguments(argc, argv, &array_size, &use_parallel_algorithm,
                             &num_of_threads) != 0)
 		return 1;
 
-	// double matrix_A[9] = {2, -3, 0, 4, -5, 1, 2, -1, -3};
-	// double vector_b[3] = {3, 7, 5};
-	// double vector_x[3] = {0, 0, 0};
+	// double array[10] = {1,2,3,4,5,1,2,3,4,5};
+	// array_size = 10;
+	// double array[4] = {1,2,1,2};
+	// array_size = 4;
 
-	initialize_matrix(&matrix_A, linear_system_size, linear_system_size);
-	initialize_vector(&vector_x, linear_system_size);
-	initialize_vector(&vector_b, linear_system_size);
+	initialize_vector(&array, array_size);
+	generate_vector_rounded(array, array_size, 100);
 
-	generate_matrix_rounded(matrix_A, linear_system_size, linear_system_size, 10);
-	generate_vector_rounded(vector_b, linear_system_size, 10);
-
-	print_matrix(matrix_A, linear_system_size, linear_system_size);
-	print_column_vector(vector_x, linear_system_size);
-	print_column_vector(vector_b, linear_system_size);
+	print_row_vector(array, array_size);
 
 	GET_TIME(start);
     if (use_parallel_algorithm) {
-		solve_linear_system_omp(matrix_A, vector_x, vector_b, linear_system_size, num_of_threads);
+		merge_sort_omp(array, array_size, num_of_threads);
     }
     else {
-		solve_linear_system(matrix_A, vector_x, vector_b, linear_system_size);
+		merge_sort(array, 0, array_size - 1);
+		
     }
 	GET_TIME(finish);
 
-	print_matrix(matrix_A, linear_system_size, linear_system_size);
-	print_column_vector(vector_x, linear_system_size);
-	print_column_vector(vector_b, linear_system_size);
+	print_row_vector(array, array_size);
+
+	if (!sort_validation(array, array_size)) {
+		printf("Warning: Array hasn't been sorted\n");
+	}
+
 	printf("Execution time:%f seconds\n", finish - start);
 
 	return 0;
