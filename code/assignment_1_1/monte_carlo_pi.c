@@ -9,7 +9,6 @@
 #ifdef MONTE_CARLO_PI_OMP
 #include <omp.h>
 #endif
-#include "../common/my_rand.h"
 
 #ifdef MONTE_CARLO_PI
 	#define HELP_MESSAGE "Usage: %s -n <number of points>\n"
