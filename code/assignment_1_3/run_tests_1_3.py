@@ -7,7 +7,9 @@ def run_executable(executable, m, n, num_of_threads, schedule, attempt):
 	arguments = ['-m', str(m), '-n', str(n), '-t', str(num_of_threads)]
 
 	if attempt == 0:
-		print('export OMP_SCHEDULE="' + schedule + '"; ', executable, ' '.join(arguments))
+		if schedule:
+			print('export OMP_SCHEDULE="' + schedule + '"; ', end="")
+		print(executable, ' '.join(arguments))
 	result = subprocess.run([executable] + arguments, capture_output=True, text=True)
 
 	if result.returncode != 0:
@@ -18,6 +20,7 @@ def run_executable(executable, m, n, num_of_threads, schedule, attempt):
 
 def parse_output(splitlines):
 	num_of_threads = 1
+	scheduling_type = ""
 	for line in splitlines:
 		splits = line.split(':')
 		if splits[0] == "rows_M":
@@ -46,7 +49,7 @@ def run_experiments(executable, m, n, num_of_threads, schedule):
 	return avg_exec_time
 
 def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
-	results = [['m', 'n', 'Threads', 'Schedule Type', 'Execution Time']]
+	results = [['m', 'n', 'Threads', 'Schedule Type', 'Execution Time', 'Speedup', 'Efficiency']]
 	for (m, n) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
 			for schedule in schedules:
@@ -54,7 +57,13 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 				exec_time = run_experiments(executables[0], m, n, num_of_threads, schedule)
 				print_execution_time(exec_time)
 
-				results.append([m, n, num_of_threads, schedule, exec_time])
+				if num_of_threads == 1:
+					serial_exec_time = exec_time
+
+				speedup = serial_exec_time/exec_time
+				efficiency = speedup/num_of_threads
+
+				results.append([m, n, num_of_threads, schedule, exec_time, speedup, efficiency])
 	
 	return results
 
@@ -62,7 +71,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 
 g_executables = ['./matrix_vec_mult_omp']
 g_matrix_sizes = [(10000, 1000), (20000, 2000), (30000, 3000), (40000, 4000)]
-g_num_of_threads_list = [2, 4, 8, 16, 32]
+g_num_of_threads_list = [1, 2, 4, 8, 12]
 g_schedules = ['static,1', 'guided', 'dynamic,1']
 
 results = run_tests(g_executables, g_matrix_sizes, g_num_of_threads_list, g_schedules)

@@ -36,31 +36,6 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 	return 0;
 }
 
-void print_schedule_type() {
-	omp_sched_t kind;
-    int chunk_size;
-	omp_get_schedule(&kind, &chunk_size);
-
-	printf("Scheduling type: ");
-	switch(kind) {
-		case omp_sched_static:
-			printf("static");
-			break;
-		case omp_sched_dynamic:
-			printf("dynamic");
-			break;
-		case omp_sched_guided:
-			printf("guided");
-			break;
-		case omp_sched_auto:
-			printf("auto");
-			break;
-		default:
-			printf("Unknown");
-	}
-	printf("\n");
-}
-
 void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 						double vector_y[], int m, int n, int num_of_threads) {
 
@@ -98,9 +73,7 @@ int main(int argc, char* argv[]) {
 	generate_vector(vector_x, size_N);
 
 	GET_TIME(start);
-
 	matrix_multiplication_omp(matrix_A, vector_x, vector_y, size_M, size_N, num_of_threads);
-
 	GET_TIME(finish);
 
 	// print_matrix(matrix_A, size_M, size_N);
@@ -108,8 +81,6 @@ int main(int argc, char* argv[]) {
 	// print_column_vector(vector_y, size_M);
 	printf("Execution time: %f seconds\n", finish - start);
 	
-	print_schedule_type();
-
 	free_matrix(matrix_A);
 	free_vector(vector_x);
 	free_vector(vector_y);

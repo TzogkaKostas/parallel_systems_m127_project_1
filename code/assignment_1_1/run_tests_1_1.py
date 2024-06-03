@@ -74,7 +74,7 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 			speedup3 = serial_exec_time/exec_time3
 			efficiency3 = speedup3/num_of_threads
 
-			results.append([num_of_points, num_of_threads,
+			results.append(['{:.2e}'.format(num_of_points), num_of_threads,
 				   			str(exec_time),
 				   			str(exec_time2), str(speedup2), str(efficiency2),
 				   			str(exec_time3), str(speedup3), str(efficiency3)])
@@ -87,8 +87,8 @@ g_executables = ['./monte_carlo_pi', './monte_carlo_pi_pthreads', './monte_carlo
 g_num_of_points_list = [100000000*(10**i) for i in range(2)]
 g_num_of_threads_list = [1, 2, 4, 8, 16, 32]
 
-# g_num_of_points_list = [10000*(10**i) for i in range(2)]
-# g_num_of_threads_list = [1, 2, 4, 8]
+g_num_of_points_list = [10000*(10**i) for i in range(2)]
+g_num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(g_executables, g_num_of_points_list, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_1.png", (8, 6))
