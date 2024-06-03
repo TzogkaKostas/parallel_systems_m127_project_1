@@ -60,7 +60,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 				if num_of_threads == 1:
 					serial_exec_time = exec_time
 
-				speedup = serial_exec_time/exec_time
+				speedup = safe_division(serial_exec_time, exec_time)
 				efficiency = speedup/num_of_threads
 
 				results.append([m, n, num_of_threads, schedule, exec_time, speedup, efficiency])

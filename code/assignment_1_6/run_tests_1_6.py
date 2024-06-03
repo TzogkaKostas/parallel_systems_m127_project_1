@@ -23,15 +23,15 @@ def run_executable(executable, linear_system_size, num_of_threads, use_parallel_
 def parse_output(splitlines):
 	num_of_threads = 1
 	linear_system_size = -1
-	use_parallel_algorithm = -1
+	use_parallel_algorithm = ""
 	for line in splitlines:
 		splits = line.split(':')
 		if splits[0] == "Linear System size":
 			linear_system_size = int(splits[1])
 		elif splits[0] == "Number of Threads":
 			num_of_threads = int(splits[1])
-		elif splits[0] == "Estimated PI":
-			use_parallel_algorithm = float(splits[1])
+		elif splits[0] == "Algorithm":
+			use_parallel_algorithm = splits[1]
 		elif splits[0] == "Gauss elimination elapsed time":
 			gauss_exec_time = float(splits[1].split()[0])
 		elif splits[0] == "Back substitution elapsed time":

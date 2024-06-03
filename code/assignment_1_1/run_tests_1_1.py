@@ -66,12 +66,12 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 
 			exec_time2 = run_experiments(executables[1], num_of_points, num_of_threads)
 			print_execution_time(exec_time2)
-			speedup2 = serial_exec_time/exec_time2
+			speedup2 = safe_division(serial_exec_time, exec_time2)
 			efficiency2 = speedup2/num_of_threads
 
 			exec_time3 = run_experiments(executables[2], num_of_points, num_of_threads)
 			print_execution_time(exec_time3)
-			speedup3 = serial_exec_time/exec_time3
+			speedup3 = safe_division(serial_exec_time, exec_time3)
 			efficiency3 = speedup3/num_of_threads
 
 			results.append(['{:.2e}'.format(num_of_points), num_of_threads,

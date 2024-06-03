@@ -20,3 +20,6 @@ def plot_table(data, filename, figsize, display_on_screen=False):
 	if display_on_screen:
 		plt.show()
 	print("Results have been saved to " + abspath(filename))
+
+def safe_division(x, y):
+	return x/y if y else 0

@@ -8,6 +8,13 @@
 
 #define HELP_MESSAGE "Usage: %s -n <Array size> [-p <Use of Parallel algorithm> -t <Number of threads>]\n"
 
+#if 0
+    #define PRINTF(...) PRINTF(__VA_ARGS__)
+    #define PRINT_ROW_VECTOR(...) print_row_vector(__VA_ARGS__)
+#else
+    #define PRINTF(...)
+    #define PRINT_ROW_VECTOR(...)
+#endif
 
 int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algorithm, int *_num_of_threads) {
    for (int i = 1; i < argc; i++) {
@@ -48,6 +55,11 @@ int sort_validation(double *array, int array_size) {
 	return 1;
 }
 
+void copy_array(double *dest, double *source, int from, int to) {
+	for (int i=0; i < to; i++)
+		dest[i] = source[i + from];
+}
+
 void merge_omp(double *array, int left, int mid, int right) {
 	int size_left, size_right;
 	size_left = mid - left + 1;
@@ -59,15 +71,15 @@ void merge_omp(double *array, int left, int mid, int right) {
 	copy_array(array_left, array, left, size_left);
 	copy_array(array_right, array, mid + 1, size_right);
 
-	printf("merge: left: %d\n", left);
-	printf("merge: mid: %d\n", mid);
-	printf("merge: right: %d\n", right);
+	PRINTF("merge: left: %d\n", left);
+	PRINTF("merge: mid: %d\n", mid);
+	PRINTF("merge: right: %d\n", right);
 
-	printf("size left: %d\n", size_left);
-	printf("size right:%d\n", size_right);
+	PRINTF("size left: %d\n", size_left);
+	PRINTF("size right:%d\n", size_right);
 
-	print_row_vector(array_left, size_left);
-	print_row_vector(array_right, size_right);
+	PRINT_ROW_VECTOR(array_left, size_left);
+	PRINT_ROW_VECTOR(array_right, size_right);
 
 	int i, j, k;
 	for (i=0, j=0, k=left; i < size_left && j < size_right; k++) {
@@ -81,41 +93,36 @@ void merge_omp(double *array, int left, int mid, int right) {
 		}
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 
 	for (; i < size_left; i++, k++) {
 		array[k] = array_left[i];
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 
 	for (; j < size_right; j++, k++) {
 		array[k] = array_right[j];
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 }
 
 void merge_sort_omp(double *array, int left, int right) {
 	if (left < right) {
 		int mid = left + (right - left)/2;
-		printf("sort: left: %d\n", left);
-		printf("sort: mid: %d\n", mid);
-		printf("sort: right: %d\n\n", right);
+		PRINTF("sort: left: %d\n", left);
+		PRINTF("sort: mid: %d\n", mid);
+		PRINTF("sort: right: %d\n\n", right);
 
-		merge_sort(array, left, mid);
-		printf("sort2\n");
-		merge_sort(array, mid + 1, right);
-		printf("sort2.2\n");
+		merge_sort_omp(array, left, mid);
+		PRINTF("sort2\n");
+		merge_sort_omp(array, mid + 1, right);
+		PRINTF("sort2.2\n");
 
-		merge(array, left, mid, right);
+		merge_omp(array, left, mid, right);
 	}
 
-}
-
-void copy_array(double *dest, double *source, int from, int to) {
-	for (int i=0; i < to; i++)
-		dest[i] = source[i + from];
 }
 
 void merge(double *array, int left, int mid, int right) {
@@ -129,15 +136,15 @@ void merge(double *array, int left, int mid, int right) {
 	copy_array(array_left, array, left, size_left);
 	copy_array(array_right, array, mid + 1, size_right);
 
-	printf("merge: left: %d\n", left);
-	printf("merge: mid: %d\n", mid);
-	printf("merge: right: %d\n", right);
+	PRINTF("merge: left: %d\n", left);
+	PRINTF("merge: mid: %d\n", mid);
+	PRINTF("merge: right: %d\n", right);
 
-	printf("size left: %d\n", size_left);
-	printf("size right:%d\n", size_right);
+	PRINTF("size left: %d\n", size_left);
+	PRINTF("size right:%d\n", size_right);
 
-	print_row_vector(array_left, size_left);
-	print_row_vector(array_right, size_right);
+	PRINT_ROW_VECTOR(array_left, size_left);
+	PRINT_ROW_VECTOR(array_right, size_right);
 
 	int i, j, k;
 	for (i=0, j=0, k=left; i < size_left && j < size_right; k++) {
@@ -151,32 +158,32 @@ void merge(double *array, int left, int mid, int right) {
 		}
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 
 	for (; i < size_left; i++, k++) {
 		array[k] = array_left[i];
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 
 	for (; j < size_right; j++, k++) {
 		array[k] = array_right[j];
 	}
 
-	print_row_vector(array, size_left + size_right);
+	PRINT_ROW_VECTOR(array, size_left + size_right);
 }
 
 void merge_sort(double *array, int left, int right) {
 	if (left < right) {
 		int mid = left + (right - left)/2;
-		printf("sort: left: %d\n", left);
-		printf("sort: mid: %d\n", mid);
-		printf("sort: right: %d\n\n", right);
+		PRINTF("sort: left: %d\n", left);
+		PRINTF("sort: mid: %d\n", mid);
+		PRINTF("sort: right: %d\n\n", right);
 
 		merge_sort(array, left, mid);
-		printf("sort2\n");
+		PRINTF("sort2\n");
 		merge_sort(array, mid + 1, right);
-		printf("sort2.2\n");
+		PRINTF("sort2.2\n");
 
 		merge(array, left, mid, right);
 	}
@@ -201,13 +208,13 @@ int main(int argc, char* argv[]) {
 	// array_size = 4;
 
 	initialize_vector(&array, array_size);
-	generate_vector_rounded(array, array_size, 100);
+	generate_vector_rounded(array, array_size, 1000);
 
 	print_row_vector(array, array_size);
 
 	GET_TIME(start);
     if (use_parallel_algorithm) {
-		merge_sort_omp(array, array_size, num_of_threads);
+		merge_sort_omp(array, 0, array_size -1);
     }
     else {
 		merge_sort(array, 0, array_size - 1);

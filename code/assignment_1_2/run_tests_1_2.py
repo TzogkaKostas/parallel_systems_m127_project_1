@@ -62,10 +62,10 @@ def run_tests(executables, matrix_sizes, num_of_threads_list):
 			if num_of_threads == 1:
 				serial_time, serial_time2 = exec_time, exec_time2
 
-			speedup = serial_time/exec_time
+			speedup = safe_division(serial_time, exec_time)
 			efficiency = speedup/num_of_threads
 
-			speedup2 = serial_time2/exec_time2
+			speedup2 = safe_division(serial_time2, exec_time2)
 			efficiency2 = speedup2/num_of_threads
 
 			results.append([m, n, p, num_of_threads, exec_time, speedup, efficiency, exec_time2, speedup2, efficiency2])
