@@ -65,7 +65,7 @@ int parse_arguments(int argc, char* argv[], long long int *num_of_points, int *n
  * Get a random number between -1 and 1
  */
 double get_random_number(unsigned *seed) {
-	return rand_r(seed)*2 - 1;
+	return (rand_r(seed)/(double)RAND_MAX)*2 - 1;
 }
 
 double get_square_distance(double point_x, double point_y) {
@@ -158,7 +158,6 @@ int main(int argc, char* argv[]) {
 		return 1;
 
 	GET_TIME(start);
-
 	#ifdef MONTE_CARLO_PI
 		circle_points = monte_carlo_circle_points(g_num_of_points, 0);
 	#elif MONTE_CARLO_PI_PTHREADS
@@ -166,7 +165,6 @@ int main(int argc, char* argv[]) {
 	#elif MONTE_CARLO_PI_OMP
 		circle_points = monte_carlo_circle_points_omp();
 	#endif
-
 	GET_TIME(finish);
 
 	estimated_pi = 4*circle_points/((double) g_num_of_points);
