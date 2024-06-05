@@ -1,7 +1,7 @@
 all: merge_sort
 
 merge_sort: merge_sort.o matrix_functions.o
-	gcc -Wall -fopenmp merge_sort.o matrix_functions.o -o merge_sort
+	gcc -Wall -fopenmp merge_sort.o matrix_functions.o -o merge_sort -lm
 
 merge_sort.o: merge_sort.c ../common/matrix_functions.h
 	gcc -Wall -fopenmp -c merge_sort.c -o merge_sort.o

@@ -1,7 +1,7 @@
 import subprocess
 import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common.plot_functions import *
+from common.common_functions import *
 
 
 def run_executable(executable, linear_system_size, num_of_threads, use_parallel_algorithm, attempt):
@@ -78,9 +78,10 @@ def run_tests(executables, array_sizes, num_of_threads_list):
 
 
 g_executables = ['./merge_sort']
-g_array_sizes = [5000, 10000, 20000]
+g_array_sizes = [10000000*(10**i) for i in range(2)]
+g_array_sizes = [10000000*(10**i) for i in range(1)]
 # g_array_sizes = [50, 100, 200]
-g_num_of_threads_list = [1, 2, 4, 8]
+g_num_of_threads_list = [1, 2, 4, 8, 16]
 
 results = run_tests(g_executables, g_array_sizes, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_7.png", (10, 8))
