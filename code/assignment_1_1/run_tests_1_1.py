@@ -6,7 +6,10 @@ from common.common_functions import *
 
 
 def run_executable(executable, iterations, num_of_threads, attempt):
-	arguments = ['-n', str(iterations), '-p', str(num_of_threads)]
+	if num_of_threads == -1:
+		arguments = ['-n', str(iterations)]
+	else:
+		arguments = ['-n', str(iterations), '-p', str(num_of_threads)]
 
 	if attempt == 0:
 		print(executable, ' '.join(arguments))
@@ -58,7 +61,7 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 	for num_of_points in num_of_points_list:
 		for num_of_threads in num_of_threads_list:
 			if num_of_threads == 1:
-				exec_time = run_experiments(executables[0], num_of_points, num_of_threads)
+				exec_time = run_experiments(executables[0], num_of_points, -1)
 				print_execution_time(exec_time)
 				serial_exec_time = exec_time
 			else:

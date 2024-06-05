@@ -120,9 +120,11 @@ int main(int argc, char* argv[]) {
 	generate_matrix_rounded_non_zero(matrix_A, size, size, 100);
 	generate_vector_rounded(vector_b, size, 10);
 
-	// print_matrix(matrix_A, size, size);
-	// print_column_vector(vector_x, size);
-	// print_column_vector(vector_b, size);
+	#ifdef DEBUG
+	print_matrix(matrix_A, size, size);
+	print_column_vector(vector_x, size);
+	print_column_vector(vector_b, size);
+	#endif
 
     if (use_parallel_algorithm) {
 		GET_TIME(start);
@@ -147,9 +149,11 @@ int main(int argc, char* argv[]) {
 		sub_elapsed = finish - start;
 	}
 
-	// print_matrix(matrix_A, size, size);
-	// print_column_vector(vector_x, size);
-	// print_column_vector(vector_b, size);
+	#ifdef DEBUG
+	print_matrix(matrix_A, size, size);
+	print_column_vector(vector_x, size);
+	print_column_vector(vector_b, size);
+	#endif
 	printf("Gauss elimination elapsed time:%f seconds\n", gauss_elapsed);
 	printf("Back substitution elapsed time:%f seconds\n", sub_elapsed);
 

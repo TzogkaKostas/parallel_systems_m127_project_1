@@ -76,9 +76,11 @@ int main(int argc, char* argv[]) {
 	matrix_multiplication_omp(matrix_A, vector_x, vector_y, size_M, size_N, num_of_threads);
 	GET_TIME(finish);
 
-	// print_matrix(matrix_A, size_M, size_N);
-	// print_column_vector(vector_x, size_N);
-	// print_column_vector(vector_y, size_M);
+	#ifdef DEBUG
+	print_matrix(matrix_A, size_M, size_N);
+	print_column_vector(vector_x, size_N);
+	print_column_vector(vector_y, size_M);
+	#endif
 	printf("Execution time: %f seconds\n", finish - start);
 	
 	free_matrix(matrix_A);

@@ -143,7 +143,9 @@ int main(int argc, char* argv[]) {
 	initialize_vector(&array, array_size);
 	generate_vector_rounded(array, array_size, 10000);
 
-	// print_row_vector(array, array_size);
+	#ifdef DEBUG
+	print_row_vector(array, array_size);
+	#endif
 
 	GET_TIME(start);
     if (use_parallel_algorithm) {
@@ -161,7 +163,9 @@ int main(int argc, char* argv[]) {
     }
 	GET_TIME(finish);
 
-	// print_row_vector(array, array_size);
+	#ifdef DEBUG
+	print_row_vector(array, array_size);
+	#endif
 
 	if (!sort_validation(array, array_size)) {
 		printf("Warning: Array hasn't been sorted\n");

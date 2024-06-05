@@ -100,13 +100,11 @@ int main(int argc, char* argv[]) {
 		return 1;
 
 	GET_TIME(start);
-
 	#ifdef SUM_USING_MUTEXES
 		sum = calculate_sum(calculate_sum_using_mutexes);
 	#else
 		sum = calculate_sum(calculate_sum_using_fatomic);
 	#endif
-
 	GET_TIME(finish);
 
 	#ifdef SUM_USING_MUTEXES
