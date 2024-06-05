@@ -40,7 +40,6 @@ def run_experiments(executable, m, n, p, num_of_threads):
 	exec_times = []
 	for i in range(g_REPEATS):
 		output = run_executable(executable, m, n, p, num_of_threads, i)
-		print(output)
 		threads, size_M, size_N, size_P, exec_time_i = parse_output(output.splitlines())
 		exec_times.append(exec_time_i)
 
