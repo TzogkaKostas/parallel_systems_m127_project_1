@@ -15,13 +15,3 @@ int m127_rwlock_destroy(m127_rwlock_t *m127_rwlock);
 int m127_rwlock_rdlock(m127_rwlock_t *m127_rwlock, int my_rank);
 int m127_rwlock_wrlock(m127_rwlock_t *m127_rwlock, int my_rank);
 int m127_rwlock_unlock(m127_rwlock_t *m127_rwlock, int my_rank);
-
-
-#if 0
-    #define PRINTF(...) printf(__VA_ARGS__)
-    #define DUMP_STRUCT(...) dump_struct(__VA_ARGS__)
-
-#else
-    #define PRINTF(...)
-    #define DUMP_STRUCT(...) 
-#endif

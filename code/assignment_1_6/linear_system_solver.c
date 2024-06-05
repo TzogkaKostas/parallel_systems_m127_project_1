@@ -56,10 +56,13 @@ void back_substitution(double *matrix_A, double *vector_x, double *vector_b,
 						int size) {
 	int row, col;
 
-	for (row = size-1; row >= 0; row--) {
+	for (row = size - 1; row >= 0; row--) {
 		vector_x[row] = vector_b[row];
-		for (col = row+1; col < size; col++)
+
+		for (col = row+1; col < size; col++) {
 			vector_x[row] -= matrix_A[row*size + col]*vector_x[col];
+		}
+
 		vector_x[row] /= matrix_A[row*size + row];
 	}
 }
@@ -85,19 +88,20 @@ void gauss_elimination_omp(double *matrix_A, double *vector_x, double *vector_b,
 void back_substitution_omp(double *matrix_A, double *vector_x, double *vector_b, 
 							int size, int num_of_threads) {
 	int row, col;
+	double sum;
 
  	#pragma omp parallel num_threads(num_of_threads) default(none) \
-			private(row, col) shared(matrix_A, vector_x, vector_b, size)
+			private(row, col) shared(matrix_A, vector_x, vector_b, size, sum)
 	for (row = size - 1; row >= 0; row--) {
 		#pragma omp single
-		vector_x[row] = vector_b[row];
+		sum = 0.0;
 
-		#pragma omp for
+		#pragma omp for reduction(-: sum)
 		for (col = row + 1; col < size; col++)
-			vector_x[row] -= matrix_A[row*size + col]*vector_x[col];
+			sum += matrix_A[row*size + col]*vector_x[col];
 
 		#pragma omp single
-		vector_x[row] /= matrix_A[row*size + row];
+		vector_x[row] = (vector_b[row] - sum)/matrix_A[row*size + row];
 	}
 }
 

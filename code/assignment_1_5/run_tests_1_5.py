@@ -35,8 +35,8 @@ def parse_output(splitlines):
 def run_experiments(executable, iterations, num_of_threads):
 	exec_times = []
 	for i in range(g_REPEATS):
-		output_mutex = run_executable(executable, iterations, num_of_threads, i)
-		threads, num_of_iters, total_sum, exec_time_i = parse_output(output_mutex.splitlines())
+		output = run_executable(executable, iterations, num_of_threads, i)
+		threads, num_of_iters, total_sum, exec_time_i = parse_output(output.splitlines())
 		exec_times.append(exec_time_i)
 
 	avg_exec_time = sum(exec_times)/len(exec_times)
@@ -64,8 +64,8 @@ g_executables = ['./sum_mutex', './sum_fatomic']
 g_iterations_list = [1000000*(10**i) for i in range(4)] 
 g_num_of_threads_list = [1, 2, 4, 8]
 
-g_iterations_list = [10000] 
-g_num_of_threads_list = [1, 2, 4, 8]
+# g_iterations_list = [10000] 
+# g_num_of_threads_list = [1, 2, 4, 8]
 
 
 results = run_tests(g_executables, g_iterations_list, g_num_of_threads_list)

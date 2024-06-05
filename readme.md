@@ -33,7 +33,7 @@ The results of the python script are plotted in a table and saved as a .png file
 
 
 
-The 'report' directory contains the results from the experiments I run on my computer and a markdown report file which analyzes the results.
+The 'report' directory contains the results from the experiments and a markdown report file.
 
 
 

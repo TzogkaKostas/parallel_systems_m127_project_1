@@ -36,7 +36,7 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 	return 0;
 }
 
-void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
+void matrix_multiplication_omp(double matrix_A[], double vector_x[],
 						double vector_y[], int m, int n, int num_of_threads) {
 
 	int i, j;
@@ -53,7 +53,7 @@ void* matrix_multiplication_omp(double matrix_A[], double vector_x[],
 		vector_y[i] = sum;
 	}
 
-	return NULL;
+	return;
 }
 
 int main(int argc, char* argv[]) {

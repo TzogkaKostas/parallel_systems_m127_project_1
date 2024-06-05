@@ -5,7 +5,8 @@ do
 	printf "####################### Assignment 1.$i #######################\n"
 
     cd assignment_1_$i/
-    cp output/* ../../report/experiments_local_pc
+    mkdir -p ../../report/tmp
+    cp output/* ../../report/tmp
     cd ..
 
 	printf "###############################################################\n\n\n"

@@ -41,8 +41,9 @@ def parse_output(splitlines):
 def run_experiments(executable, linear_system_size, num_of_threads, use_parallel_algorithm, min_allowed_arr_size):
 	exec_times = []
 	for i in range(g_REPEATS):
-		output_pthreads = run_executable(executable, linear_system_size, num_of_threads, use_parallel_algorithm, min_allowed_arr_size, i)
-		threads, size, flag, exec_time_i = parse_output(output_pthreads.splitlines())
+		output = run_executable(executable, linear_system_size, num_of_threads,
+						  		use_parallel_algorithm, min_allowed_arr_size, i)
+		threads, size, flag, exec_time_i = parse_output(output.splitlines())
 		exec_times.append(exec_time_i)
 
 	avg_exec_time = sum(exec_times)/len(exec_times)
