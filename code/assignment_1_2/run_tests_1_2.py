@@ -49,8 +49,9 @@ def run_experiments(executable, m, n, p, num_of_threads):
 
 def run_tests(executables, matrix_sizes, num_of_threads_list):
 	results = [['m', 'n', 'p', 'Threads', 
-			 	'Execution Time', 'Speedup', 'Efficiency',
-				'Execution Time - false sharing', 'Speedup - false sharing', 'Efficiency - false sharing']]
+			 	'Execution Time', 'Execution Time - false sharing',
+				'Speedup', 'Speedup - false sharing',
+				'Efficiency', 'Efficiency - false sharing']]
 	
 	for (m, n, p) in matrix_sizes:
 		for num_of_threads in num_of_threads_list:
@@ -68,7 +69,7 @@ def run_tests(executables, matrix_sizes, num_of_threads_list):
 			speedup2 = safe_division(serial_time2, exec_time2)
 			efficiency2 = speedup2/num_of_threads
 
-			results.append([m, n, p, num_of_threads, exec_time, speedup, efficiency, exec_time2, speedup2, efficiency2])
+			results.append([m, n, p, num_of_threads, exec_time, exec_time2, speedup, speedup2, efficiency, efficiency2])
 	
 	return results
 
