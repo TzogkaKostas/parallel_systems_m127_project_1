@@ -6,7 +6,7 @@ do
 
     cd assignment_1_$i/
     make clean
-    rm output/*
+    rm -rf output/*
     cd ..
 
 	printf "###############################################################\n\n\n"
