@@ -65,8 +65,6 @@ g_iterations_list = [1000000*(10**i) for i in range(4)]
 g_num_of_threads_list = [1, 2, 4, 8]
 
 # g_iterations_list = [10000] 
-# g_num_of_threads_list = [1, 2, 4, 8]
-
 
 results = run_tests(g_executables, g_iterations_list, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_5.png", (10, 6))

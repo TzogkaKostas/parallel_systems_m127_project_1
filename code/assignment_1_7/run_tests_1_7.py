@@ -83,10 +83,10 @@ def run_tests(executables, array_sizes, num_of_threads_list, min_allowed_arr_siz
 
 g_executables = ['./merge_sort']
 g_array_sizes = [10000000*(10**i) for i in range(2)]
-# g_array_sizes = [10000000*(10**i) for i in range(1)]
-# g_array_sizes = [100, 200]
 g_num_of_threads_list = [1, 2, 4, 8, 16]
 g_min_allowed_arr_sizes = [0, 250, 1000]
+
+# g_array_sizes = [100, 200]
 
 results = run_tests(g_executables, g_array_sizes, g_num_of_threads_list, g_min_allowed_arr_sizes)
 plot_table(results, "./output/assignment_1_7.png", (10, 8))

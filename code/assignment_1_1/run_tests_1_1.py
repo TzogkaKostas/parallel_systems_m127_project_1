@@ -87,11 +87,11 @@ def run_tests(executables, num_of_points_list, num_of_threads_list):
 
 
 g_executables = ['./monte_carlo_pi', './monte_carlo_pi_pthreads', './monte_carlo_pi_omp']
-g_num_of_points_list = [100000000*(10**i) for i in range(2)]
+g_num_of_points_list = [1000000000*(10**i) for i in range(2)]
 g_num_of_threads_list = [1, 2, 4, 8, 16, 32]
 
-g_num_of_points_list = [10000*(10**i) for i in range(2)]
-g_num_of_threads_list = [1, 2, 4, 8]
+# g_num_of_points_list = [10000*(10**i) for i in range(2)]
+# g_num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(g_executables, g_num_of_points_list, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_1.png", (8, 6))
