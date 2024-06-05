@@ -7,10 +7,13 @@
 #include <math.h>
 
 
-#define HELP_MESSAGE "Usage: %s -n <Array size> [-p <Use of Parallel algorithm> -t <Number of threads>]\n"
+#define HELP_MESSAGE "Usage: %s -n <Array size> [-p <Use of Parallel algorithm> -t <Number of threads> -s <Min allowed array size for task creation>] \n"
 
+int min_allowed_arr_size = 0;
 
-int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algorithm, int *_num_of_threads) {
+int parse_arguments(int argc, char* argv[], int *_size, 
+					int *_use_parallel_algorithm, int *_num_of_threads, 
+					int *_min_allowed_arr_size) {
    for (int i = 1; i < argc; i++) {
 		if (strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0) {
 			printf(HELP_MESSAGE, argv[0]);
@@ -25,9 +28,12 @@ int parse_arguments(int argc, char* argv[], int *_size, int *_use_parallel_algor
 		else if (strcmp(argv[i], "-t") == 0) {
 			*_num_of_threads = atoi(argv[i+1]);
 		}
+		else if (strcmp(argv[i], "-s") == 0) {
+			*_min_allowed_arr_size = atoi(argv[i+1]);
+		}
 	}
 
-	if (*_size <= 0 || (*_use_parallel_algorithm && *_num_of_threads <= 0) ) {
+	if (*_size <= 0 || (*_use_parallel_algorithm && *_num_of_threads <= 0) || _min_allowed_arr_size < 0 ) {
 		printf(HELP_MESSAGE, argv[0]);
 		return 2;
 	}
@@ -110,10 +116,10 @@ void merge_sort_omp(double *array, int left, int right) {
 
 	int mid = left + (right - left) / 2;
 
-	#pragma omp task shared(array) firstprivate(left, mid) if(right - left > 300)
+	#pragma omp task shared(array) firstprivate(left, mid) if(right - left > min_allowed_arr_size)
 	merge_sort_omp(array, left, mid);
 
-	#pragma omp task shared(array) firstprivate(mid, right) if(right - left > 300)
+	#pragma omp task shared(array) firstprivate(mid, right) if(right - left > min_allowed_arr_size)
 	merge_sort_omp(array, mid + 1, right);
 
 	#pragma omp taskwait
@@ -130,22 +136,21 @@ int main(int argc, char* argv[]) {
 	int num_of_threads = 0;
 
 	if (parse_arguments(argc, argv, &array_size, &use_parallel_algorithm,
-                            &num_of_threads) != 0)
+                            &num_of_threads, &min_allowed_arr_size) != 0)
 		return 1;
 
 	double *array = NULL;
 	initialize_vector(&array, array_size);
-	generate_vector_rounded(array, array_size, 1000);
+	generate_vector_rounded(array, array_size, 10000);
 
 	// print_row_vector(array, array_size);
 
 	GET_TIME(start);
     if (use_parallel_algorithm) {
-		#pragma omp parallel shared(num_of_threads, array, array_size)
+		#pragma omp parallel num_threads(num_of_threads) shared(array, array_size, min_allowed_arr_size)
 		{
 			#pragma omp single
 			{
-				#pragma omp task
 				merge_sort_omp(array, 0, array_size - 1);
 			}
 		}
