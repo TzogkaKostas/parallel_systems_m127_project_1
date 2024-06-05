@@ -1,7 +1,7 @@
 import subprocess
 import sys, os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common.plot_functions import *
+from common.common_functions import *
 
 
 def run_executable(executable, keys, operations, s_ops, i_ops, num_of_threads, attempt):
@@ -32,13 +32,13 @@ def parse_output(splitlines):
 def run_experiments(executable, keys, operations, s_ops, i_ops, num_of_threads):
 	exec_times = []
 	for i in range(g_REPEATS):
-		output_readers = run_executable(executable, keys, operations, s_ops, i_ops, num_of_threads, i)
-		exec_time_i = parse_output(output_readers.splitlines())
+		output = run_executable(executable, keys, operations, s_ops, i_ops, num_of_threads, i)
+		exec_time_i = parse_output(output.splitlines())
 		exec_times.append(exec_time_i)
 
-	exec_time = sum(exec_times)/len(exec_times)
+	avg_exec_time = sum(exec_times)/len(exec_times)
 
-	return exec_time
+	return avg_exec_time
 
 def run_tests(executables, args_list, num_of_threads_list):
 	results = [['Member operations (%)', 'Threads', 'Execution Time with Readers First', 'Execution Time with Writers First']]
@@ -55,9 +55,10 @@ def run_tests(executables, args_list, num_of_threads_list):
 	return results
 
 
-g_executables = ['./pth_ll_rwl_readers', './pth_ll_rwl_writers']
+g_executables = ['./pth_ll_rwl_writers', './pth_ll_rwl_readers']
+g_args_list = [(1000, 500000, 0.999, 0.0005), (1000, 500000, 0.95, 0.02), (1000, 500000, 0.9, 0.05)]
+# g_args_list = [(1000, 500, 0.999, 0.0), (1000, 500, 0.95, 0.0), (1000, 500, 0.9, 0.0)]
 g_args_list = [(1000, 5000000, 0.999, 0.0), (1000, 5000000, 0.95, 0.0), (1000, 5000000, 0.9, 0.0)]
-g_args_list = [(1000, 500, 0.999, 0.0), (1000, 500, 0.95, 0.0), (1000, 500, 0.9, 0.0)]
 g_num_of_threads_list = [2, 4, 8, 16, 32]
 
 results = run_tests(g_executables, g_args_list, g_num_of_threads_list)

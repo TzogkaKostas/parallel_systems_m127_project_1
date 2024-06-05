@@ -53,7 +53,6 @@ int         total_ops = 0;
 double      insert_percent = 0.0;
 double      search_percent = 0.0;
 double      delete_percent = 0.0;
-pthread_rwlock_t     rwlock;
 pthread_mutex_t      count_mutex;
 int         member_count = 0, insert_count = 0, delete_count = 0;
 
@@ -153,21 +152,21 @@ void* Thread_work(void* rank) {
        PRINTF("\t\t\t\t\tMember: %ld\n", my_rank);
 		 m127_rwlock_rdlock(&m127_rwlock, my_rank);
 		 Member(val);
-		 m127_rwlock_rdunlock(&m127_rwlock, my_rank);
+		 m127_rwlock_unlock(&m127_rwlock, my_rank);
        PRINTF("\t\t\t\t\tMember: %ld done\n", my_rank);
 		 my_member_count++;
 	  } else if (which_op < search_percent + insert_percent) {
        PRINTF("\t\t\t\t\tInsert: %ld\n", my_rank);
 		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
 		 Insert(val);
-		 m127_rwlock_wrunlock(&m127_rwlock, my_rank);
+		 m127_rwlock_unlock(&m127_rwlock, my_rank);
        PRINTF("\t\t\t\t\tInsert: %ld done\n", my_rank);
 		 my_insert_count++;
 	  } else { /* delete */
        PRINTF("\t\t\t\t\tDelete: %ld\n", my_rank);
 		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
 		 Delete(val);
-		 m127_rwlock_wrunlock(&m127_rwlock, my_rank);
+		 m127_rwlock_unlock(&m127_rwlock, my_rank);
        PRINTF("\t\t\t\t\tDelete: %ld done\n", my_rank);
 		 my_delete_count++;
 	  }
