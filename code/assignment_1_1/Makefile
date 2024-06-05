@@ -1,5 +1,6 @@
 all: monte_carlo_pi monte_carlo_pi_pthreads monte_carlo_pi_omp
 
+# Serial
 monte_carlo_pi.o: monte_carlo_pi.c ../common/timer.h
 	gcc -Wall -c monte_carlo_pi.c -DMONTE_CARLO_PI
 

@@ -64,8 +64,8 @@ g_executables = ['./sum_mutex', './sum_fatomic']
 g_iterations_list = [1000000*(10**i) for i in range(4)] 
 g_num_of_threads_list = [1, 2, 4, 8]
 
-# iterations_list = [1000] 
-# num_of_threads_list = [1, 2]
+g_iterations_list = [10000] 
+g_num_of_threads_list = [1, 2, 4, 8]
 
 
 results = run_tests(g_executables, g_iterations_list, g_num_of_threads_list)
