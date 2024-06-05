@@ -149,25 +149,19 @@ void* Thread_work(void* rank) {
       which_op = my_drand(&seed);
       val = my_rand(&seed) % MAX_KEY;
       if (which_op < search_percent) {
-       PRINTF("\t\t\t\t\tMember: %ld\n", my_rank);
 		 m127_rwlock_rdlock(&m127_rwlock, my_rank);
 		 Member(val);
 		 m127_rwlock_unlock(&m127_rwlock, my_rank);
-       PRINTF("\t\t\t\t\tMember: %ld done\n", my_rank);
 		 my_member_count++;
 	  } else if (which_op < search_percent + insert_percent) {
-       PRINTF("\t\t\t\t\tInsert: %ld\n", my_rank);
 		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
 		 Insert(val);
 		 m127_rwlock_unlock(&m127_rwlock, my_rank);
-       PRINTF("\t\t\t\t\tInsert: %ld done\n", my_rank);
 		 my_insert_count++;
 	  } else { /* delete */
-       PRINTF("\t\t\t\t\tDelete: %ld\n", my_rank);
 		 m127_rwlock_wrlock(&m127_rwlock, my_rank);
 		 Delete(val);
 		 m127_rwlock_unlock(&m127_rwlock, my_rank);
-       PRINTF("\t\t\t\t\tDelete: %ld done\n", my_rank);
 		 my_delete_count++;
 	  }
    }  /* for */
@@ -178,7 +172,6 @@ void* Thread_work(void* rank) {
    delete_count += my_delete_count;
    pthread_mutex_unlock(&count_mutex);
 
-   PRINTF("\t\t\t\t\t\t\tdone: %ld\n", my_rank);
    return NULL;
 }  /* Thread_work */
 

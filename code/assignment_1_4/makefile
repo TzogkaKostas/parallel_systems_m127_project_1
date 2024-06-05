@@ -23,4 +23,4 @@ my_rand.o: ../common/my_rand.c
 	gcc -c ../common/my_rand.c
 
 clean:
-	rm -rf *.o pth_ll_rwl_readers pth_ll_rwl_writers pth_ll_rwl_base
+	rm -rf *.o pth_ll_rwl_readers pth_ll_rwl_writers

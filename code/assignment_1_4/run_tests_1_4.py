@@ -55,8 +55,8 @@ def run_tests(executables, args_list, num_of_threads_list):
 	return results
 
 
-g_executables = ['./pth_ll_rwl_writers', './pth_ll_rwl_readers']
-g_args_list = [(1000, 500000, 0.999, 0.0005), (1000, 500000, 0.95, 0.02), (1000, 500000, 0.9, 0.05)]
+g_executables = ['./pth_ll_rwl_readers', './pth_ll_rwl_writers']
+# g_args_list = [(1000, 500000, 0.999, 0.0005), (1000, 500000, 0.95, 0.02), (1000, 500000, 0.9, 0.05)]
 # g_args_list = [(1000, 500, 0.999, 0.0), (1000, 500, 0.95, 0.0), (1000, 500, 0.9, 0.0)]
 g_args_list = [(1000, 5000000, 0.999, 0.0), (1000, 5000000, 0.95, 0.0), (1000, 5000000, 0.9, 0.0)]
 g_num_of_threads_list = [2, 4, 8, 16, 32]
