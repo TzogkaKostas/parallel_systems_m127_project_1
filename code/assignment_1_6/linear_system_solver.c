@@ -117,7 +117,7 @@ int main(int argc, char* argv[]) {
 	initialize_vector(&vector_x, size);
 	initialize_vector(&vector_b, size);
 
-	generate_matrix_rounded(matrix_A, size, size, 10);
+	generate_matrix_rounded_non_zero(matrix_A, size, size, 100);
 	generate_vector_rounded(vector_b, size, 10);
 
 	// print_matrix(matrix_A, size, size);

@@ -94,7 +94,7 @@ def run_tests(executables, linear_system_sizes, num_of_threads_list):
 
 g_executables = ['./linear_system_solver']
 g_linear_system_sizes = [5000, 10000, 20000]
-# g_linear_system_sizes = [50, 100, 200]
+# g_linear_system_sizes = [500, 1000, 2000]
 g_num_of_threads_list = [1, 2, 4, 8]
 
 results = run_tests(g_executables, g_linear_system_sizes, g_num_of_threads_list)

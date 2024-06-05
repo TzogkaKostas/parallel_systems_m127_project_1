@@ -34,7 +34,11 @@ void generate_matrix(double matrix[], int m, int n) {
 			matrix[i*n+j] = random()/((double) RAND_MAX);
 }
 
-void generate_matrix_rounded(double matrix[], int m, int n, int max) {
+void generate_matrix_rounded_non_zero(double matrix[], int m, int n, int max) {
+	generate_matrix_rounded(matrix, m, n, max, 0);
+}
+
+void generate_matrix_rounded(double matrix[], int m, int n, int max, int allowZero) {
 	int i, j;
 
 	if (!matrix || m <= 0 || n <= 0) {
@@ -44,7 +48,7 @@ void generate_matrix_rounded(double matrix[], int m, int n, int max) {
 
 	for (i = 0; i < m; i++)
 		for (j = 0; j < n; j++)
-			matrix[i*n+j] = random()%max;
+			matrix[i*n+j] = random()%max + (allowZero ? 0 : 1);
 }
 
 void generate_upper_triangular_matrix(double matrix[], int m, int n) {
