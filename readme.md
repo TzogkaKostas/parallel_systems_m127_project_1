@@ -20,8 +20,7 @@ The results of the python script are plotted in a table and saved as a .png file
   - matrix_mult_pthreads: Matrix multiplication using Pthreads
   - false_sharing_matrix_mult_pthreads: Matrix multiplication using Pthreads but without solving the false sharing issue
 - Assignment 1.3
-  - matrix_vec_mult_omp: A modified version of omp_mat_vect_rand_split.c. Since Matrix A is upper triangular, there is no reason to iterate the whole matrix. Only the
-        non-zero values need to be taken in consideration during the calculations.
+  - matrix_vec_mult_omp: A modified version of omp_mat_vect_rand_split.c.
 - Assignment 1.4
   - pth_ll_rwl_readers: Readers first implementation. This gives priority to the 'reader' threads.
   - pth_ll_rwl_writers: Writers first implementation. This gives priority to the 'writer' threads.
@@ -29,7 +28,9 @@ The results of the python script are plotted in a table and saved as a .png file
   - sum_fatomic: Uses fatomic commands for the modification of the shared variable.
   - sum_mutex: Uses a pthread mutex for the modification of the shared variable.
 - Assignment 1.6
+  - linear_system_solver: Linear equation system solver using serial or OpenMP approach depending on program's argument.
 - Assignment 1.7
+  - merge_sort: Merge Sort. Serial or OpenMP approach depending on program's argument.
 
 
 

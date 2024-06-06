@@ -96,7 +96,7 @@ g_executables = ['./linear_system_solver']
 g_linear_system_sizes = [10000]
 g_num_of_threads_list = [1, 2, 4, 8]
 
-g_linear_system_sizes = [50]
+# g_linear_system_sizes = [50]
 
 results = run_tests(g_executables, g_linear_system_sizes, g_num_of_threads_list)
 plot_table(results, "./output/assignment_1_6.png", (10, 5))
