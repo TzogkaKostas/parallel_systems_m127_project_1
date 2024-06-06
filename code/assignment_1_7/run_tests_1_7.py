@@ -51,7 +51,7 @@ def run_experiments(executable, linear_system_size, num_of_threads, use_parallel
 	return avg_exec_time
 
 def run_tests(executables, array_sizes, num_of_threads_list, min_allowed_arr_sizes):
-	results = [['Linear System size', 's', 'Threads',
+	results = [['Array size', 's', 'Threads',
 			  	'Execution Time - Serial',
 			 	'Execution Time - OpenMP', 'Speedup - OpenMP', 'Efficiency - OpenMP']]
 	
