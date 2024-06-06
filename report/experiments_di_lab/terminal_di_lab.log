@@ -1,0 +1,539 @@
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>./clean_all.sh
+####################### Assignment 1.1 #######################
+rm -rf *.o monte_carlo_pi monte_carlo_pi_pthreads monte_carlo_pi_omp
+###############################################################
+
+
+####################### Assignment 1.2 #######################
+rm -rf *.o matrix_mult_pthreads false_sharing_matrix_mult_pthreads
+###############################################################
+
+
+####################### Assignment 1.3 #######################
+rm -rf *.o matrix_vec_mult_omp
+###############################################################
+
+
+####################### Assignment 1.4 #######################
+rm -rf *.o pth_ll_rwl_readers pth_ll_rwl_writers
+###############################################################
+
+
+####################### Assignment 1.5 #######################
+rm -rf *.o sum_mutex sum_fatomic
+###############################################################
+
+
+####################### Assignment 1.6 #######################
+rm -rf *.o linear_system_solver
+###############################################################
+
+
+####################### Assignment 1.7 #######################
+rm -rf *.o merge_sort
+###############################################################
+
+
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>vi common/common_functions.py
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>./run_all.sh
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>cd ..
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>vi as
+assignment_1_1/ assignment_1_2/ assignment_1_3/ assignment_1_4/ assignment_1_5/ assignment_1_6/ assignment_1_7/
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>vi assignment_1_6/run_tests_1_6.py
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>vi assignment_1_6/run_tests_1_6.py
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>vi common/common_functions.py
+linux30:/home/users/cs2200020/parallel_systems_m127_2024/code>./run_all.sh
+####################### Assignment 1.1 #######################
+rm -rf *.o monte_carlo_pi monte_carlo_pi_pthreads monte_carlo_pi_omp
+gcc -Wall -c monte_carlo_pi.c -DMONTE_CARLO_PI
+gcc -Wall monte_carlo_pi.o -o monte_carlo_pi
+gcc -Wall -c monte_carlo_pi.c -o monte_carlo_pi_pthreads.o -DMONTE_CARLO_PI_PTHREADS
+gcc -Wall monte_carlo_pi_pthreads.o -o monte_carlo_pi_pthreads -lpthread
+gcc -Wall -fopenmp -c monte_carlo_pi.c -o monte_carlo_pi_omp.o -DMONTE_CARLO_PI_OMP
+gcc -Wall -fopenmp monte_carlo_pi_omp.o -o monte_carlo_pi_omp
+./monte_carlo_pi -n 1000000000
+Avg time of 2 executions: 24.767207 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 1
+Avg time of 2 executions: 24.237430 secs
+./monte_carlo_pi_omp -n 1000000000 -p 1
+Avg time of 2 executions: 24.417139 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 2
+Avg time of 2 executions: 12.514591 secs
+./monte_carlo_pi_omp -n 1000000000 -p 2
+Avg time of 2 executions: 12.605454 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 4
+Avg time of 2 executions: 6.583976 secs
+./monte_carlo_pi_omp -n 1000000000 -p 4
+Avg time of 2 executions: 6.631006 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 8
+Avg time of 2 executions: 6.650367 secs
+./monte_carlo_pi_omp -n 1000000000 -p 8
+Avg time of 2 executions: 6.979380 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 16
+Avg time of 2 executions: 7.430849 secs
+./monte_carlo_pi_omp -n 1000000000 -p 16
+Avg time of 2 executions: 8.635908 secs
+./monte_carlo_pi_pthreads -n 1000000000 -p 32
+Avg time of 2 executions: 7.718113 secs
+./monte_carlo_pi_omp -n 1000000000 -p 32
+Avg time of 2 executions: 6.648904 secs
+./monte_carlo_pi -n 10000000000
+Avg time of 2 executions: 248.640186 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 1
+Avg time of 2 executions: 243.670485 secs
+./monte_carlo_pi_omp -n 10000000000 -p 1
+Avg time of 2 executions: 245.270422 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 2
+Avg time of 2 executions: 125.569029 secs
+./monte_carlo_pi_omp -n 10000000000 -p 2
+Avg time of 2 executions: 127.057687 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 4
+Avg time of 2 executions: 66.707453 secs
+./monte_carlo_pi_omp -n 10000000000 -p 4
+Avg time of 2 executions: 67.312158 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 8
+Avg time of 2 executions: 65.882969 secs
+./monte_carlo_pi_omp -n 10000000000 -p 8
+Avg time of 2 executions: 66.333122 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 16
+Avg time of 2 executions: 65.749712 secs
+./monte_carlo_pi_omp -n 10000000000 -p 16
+Avg time of 2 executions: 66.236494 secs
+./monte_carlo_pi_pthreads -n 10000000000 -p 32
+Avg time of 2 executions: 65.769528 secs
+./monte_carlo_pi_omp -n 10000000000 -p 32
+Avg time of 2 executions: 66.261081 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_1/output/assignment_1_1.png
+###############################################################
+
+
+####################### Assignment 1.2 #######################
+rm -rf *.o matrix_mult_pthreads false_sharing_matrix_mult_pthreads
+gcc -Wall -c matrix_mult_pthreads.c -o matrix_mult_pthreads.o -lpthread
+gcc -c ../common/matrix_functions.c
+gcc -Wall matrix_mult_pthreads.o matrix_functions.o -o matrix_mult_pthreads -lpthread
+gcc -Wall -c matrix_mult_pthreads.c -o false_sharing_matrix_mult_pthreads.o -DFALSE_SHARING
+gcc -Wall false_sharing_matrix_mult_pthreads.o matrix_functions.o -o false_sharing_matrix_mult_pthreads -lpthread
+./matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 1
+Avg time of 2 executions: 22.845733 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 1
+Avg time of 2 executions: 29.952033 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 2
+Avg time of 2 executions: 11.673162 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 2
+Avg time of 2 executions: 14.872020 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 4
+Avg time of 2 executions: 6.188364 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 4
+Avg time of 2 executions: 7.907183 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 8
+Avg time of 2 executions: 6.435201 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 80 -t 8
+Avg time of 2 executions: 8.093540 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 1
+Avg time of 2 executions: 0.174109 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 1
+Avg time of 2 executions: 0.238791 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 2
+Avg time of 2 executions: 0.089805 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 2
+Avg time of 2 executions: 0.124403 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 4
+Avg time of 2 executions: 0.054212 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 4
+Avg time of 2 executions: 0.072082 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 8
+Avg time of 2 executions: 0.050592 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 1 -t 8
+Avg time of 2 executions: 0.069582 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 1
+Avg time of 2 executions: 0.340702 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 1
+Avg time of 2 executions: 0.467402 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 2
+Avg time of 2 executions: 0.176227 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 2
+Avg time of 2 executions: 0.241671 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 4
+Avg time of 2 executions: 0.099260 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 4
+Avg time of 2 executions: 0.128674 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 8
+Avg time of 2 executions: 0.098219 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 2 -t 8
+Avg time of 2 executions: 0.132900 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 1
+Avg time of 2 executions: 0.687267 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 1
+Avg time of 2 executions: 0.944635 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 2
+Avg time of 2 executions: 0.354612 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 2
+Avg time of 2 executions: 0.488004 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 4
+Avg time of 2 executions: 0.194811 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 4
+Avg time of 2 executions: 0.265443 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 8
+Avg time of 2 executions: 0.189957 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 4 -t 8
+Avg time of 2 executions: 0.265873 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 1
+Avg time of 2 executions: 1.582663 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 1
+Avg time of 2 executions: 2.119212 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 2
+Avg time of 2 executions: 0.816873 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 2
+Avg time of 2 executions: 1.097020 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 4
+Avg time of 2 executions: 0.436254 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 4
+Avg time of 2 executions: 0.580753 secs
+./matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 8
+Avg time of 2 executions: 0.447893 secs
+./false_sharing_matrix_mult_pthreads -m 8000 -n 8000 -p 8 -t 8
+Avg time of 2 executions: 0.589560 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 1
+Avg time of 2 executions: 0.173808 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 1
+Avg time of 2 executions: 0.242150 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 2
+Avg time of 2 executions: 0.090152 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 2
+Avg time of 2 executions: 0.158933 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 4
+Avg time of 2 executions: 0.058826 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 4
+Avg time of 2 executions: 0.208490 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 8
+Avg time of 2 executions: 0.053674 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 1 -t 8
+Avg time of 2 executions: 0.258175 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 1
+Avg time of 2 executions: 0.373761 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 1
+Avg time of 2 executions: 0.493947 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 2
+Avg time of 2 executions: 0.194176 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 2
+Avg time of 2 executions: 0.259725 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 4
+Avg time of 2 executions: 0.115741 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 4
+Avg time of 2 executions: 0.274948 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 8
+Avg time of 2 executions: 0.115279 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 2 -t 8
+Avg time of 2 executions: 0.229332 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 1
+Avg time of 2 executions: 0.952871 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 1
+Avg time of 2 executions: 1.168142 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 2
+Avg time of 2 executions: 0.455259 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 2
+Avg time of 2 executions: 0.580773 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 4
+Avg time of 2 executions: 0.310407 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 4
+Avg time of 2 executions: 0.371789 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 8
+Avg time of 2 executions: 0.376981 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 4 -t 8
+Avg time of 2 executions: 0.427392 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 1
+Avg time of 2 executions: 2.844859 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 1
+Avg time of 2 executions: 3.374474 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 2
+Avg time of 2 executions: 1.326733 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 2
+Avg time of 2 executions: 1.555977 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 4
+Avg time of 2 executions: 1.030092 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 4
+Avg time of 2 executions: 1.005065 secs
+./matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 8
+Avg time of 2 executions: 1.391661 secs
+./false_sharing_matrix_mult_pthreads -m 8 -n 8000000 -p 8 -t 8
+Avg time of 2 executions: 1.384746 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_2/output/assignment_1_2.png
+###############################################################
+
+
+####################### Assignment 1.3 #######################
+rm -rf *.o matrix_vec_mult_omp
+gcc -Wall -fopenmp -c matrix_vec_mult_omp.c -o matrix_vec_mult_omp.o
+gcc -c ../common/matrix_functions.c
+gcc -Wall -fopenmp matrix_vec_mult_omp.o matrix_functions.o -o matrix_vec_mult_omp
+export OMP_SCHEDULE="static"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 1
+Avg time of 2 executions: 0.135356 secs
+export OMP_SCHEDULE="static,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 1
+Avg time of 2 executions: 0.135129 secs
+export OMP_SCHEDULE="guided"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 1
+Avg time of 2 executions: 0.134983 secs
+export OMP_SCHEDULE="dynamic,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 1
+Avg time of 2 executions: 0.135396 secs
+export OMP_SCHEDULE="static"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 2
+Avg time of 2 executions: 0.102598 secs
+export OMP_SCHEDULE="static,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 2
+Avg time of 2 executions: 0.070240 secs
+export OMP_SCHEDULE="guided"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 2
+Avg time of 2 executions: 0.103198 secs
+export OMP_SCHEDULE="dynamic,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 2
+Avg time of 2 executions: 0.070640 secs
+export OMP_SCHEDULE="static"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 4
+Avg time of 2 executions: 0.062613 secs
+export OMP_SCHEDULE="static,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 4
+Avg time of 2 executions: 0.036992 secs
+export OMP_SCHEDULE="guided"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 4
+Avg time of 2 executions: 0.062527 secs
+export OMP_SCHEDULE="dynamic,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 4
+Avg time of 2 executions: 0.037083 secs
+export OMP_SCHEDULE="static"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 8
+Avg time of 2 executions: 0.042638 secs
+export OMP_SCHEDULE="static,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 8
+Avg time of 2 executions: 0.037499 secs
+export OMP_SCHEDULE="guided"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 8
+Avg time of 2 executions: 0.043659 secs
+export OMP_SCHEDULE="dynamic,1"; ./matrix_vec_mult_omp -m 10000 -n 10000 -t 8
+Avg time of 2 executions: 0.037226 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_3/output/assignment_1_3.png
+###############################################################
+
+
+####################### Assignment 1.4 #######################
+rm -rf *.o pth_ll_rwl_readers pth_ll_rwl_writers
+gcc -Wall -c pth_ll_rwl.c -o pth_ll_rwl.o
+gcc -c ../common/my_rand.c
+gcc -Wall -c m127_rwlock.c -o m127_rwlock_readers.o -DREADERS_FIRST
+gcc -Wall -g pth_ll_rwl.o my_rand.o m127_rwlock_readers.o -o pth_ll_rwl_readers -lpthread
+gcc -Wall -c m127_rwlock.c -o m127_rwlock_writers.o -DWRITERS_FIRST
+gcc -Wall -g pth_ll_rwl.o my_rand.o m127_rwlock_writers.o -o pth_ll_rwl_writers -lpthread
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.999 -p 2
+Avg time of 2 executions: 4.210000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.999 -p 2
+Avg time of 2 executions: 4.215000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.999 -p 4
+Avg time of 2 executions: 2.935000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.999 -p 4
+Avg time of 2 executions: 2.940000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.999 -p 8
+Avg time of 2 executions: 3.335000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.999 -p 8
+Avg time of 2 executions: 3.270000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.999 -p 16
+Avg time of 2 executions: 3.625000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.999 -p 16
+Avg time of 2 executions: 3.155000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.999 -p 32
+Avg time of 2 executions: 3.655000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.999 -p 32
+Avg time of 2 executions: 3.040000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.95 -p 2
+Avg time of 2 executions: 7.290000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.95 -p 2
+Avg time of 2 executions: 7.320000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.95 -p 4
+Avg time of 2 executions: 7.740000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.95 -p 4
+Avg time of 2 executions: 7.205000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.95 -p 8
+Avg time of 2 executions: 7.940000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.95 -p 8
+Avg time of 2 executions: 7.720000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.95 -p 16
+Avg time of 2 executions: 7.600000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.95 -p 16
+Avg time of 2 executions: 7.505000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.95 -p 32
+Avg time of 2 executions: 7.455000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.95 -p 32
+Avg time of 2 executions: 7.315000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.9 -p 2
+Avg time of 2 executions: 9.480000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.9 -p 2
+Avg time of 2 executions: 9.425000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.9 -p 4
+Avg time of 2 executions: 11.200000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.9 -p 4
+Avg time of 2 executions: 10.400000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.9 -p 8
+Avg time of 2 executions: 11.400000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.9 -p 8
+Avg time of 2 executions: 10.650000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.9 -p 16
+Avg time of 2 executions: 11.000000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.9 -p 16
+Avg time of 2 executions: 10.700000 secs
+./pth_ll_rwl_readers -k 1000 -o 5000000 -s 0.9 -p 32
+Avg time of 2 executions: 10.600000 secs
+./pth_ll_rwl_writers -k 1000 -o 5000000 -s 0.9 -p 32
+Avg time of 2 executions: 10.350000 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_4/output/assignment_1_4.png
+###############################################################
+
+
+####################### Assignment 1.5 #######################
+rm -rf *.o sum_mutex sum_fatomic
+gcc -Wall calculate_sum.c -o sum_mutex -lpthread -DSUM_USING_MUTEXES
+gcc -Wall calculate_sum.c -o sum_fatomic -lpthread -DSUM_USING_FATOMIC
+./sum_mutex -i 1000000 -p 1
+Avg time of 2 executions: 0.015836 secs
+./sum_fatomic -i 1000000 -p 1
+Avg time of 2 executions: 0.005354 secs
+./sum_mutex -i 1000000 -p 2
+Avg time of 2 executions: 0.053674 secs
+./sum_fatomic -i 1000000 -p 2
+Avg time of 2 executions: 0.027135 secs
+./sum_mutex -i 1000000 -p 4
+Avg time of 2 executions: 0.043518 secs
+./sum_fatomic -i 1000000 -p 4
+Avg time of 2 executions: 0.033569 secs
+./sum_mutex -i 1000000 -p 8
+Avg time of 2 executions: 0.045985 secs
+./sum_fatomic -i 1000000 -p 8
+Avg time of 2 executions: 0.034016 secs
+./sum_mutex -i 10000000 -p 1
+Avg time of 2 executions: 0.155137 secs
+./sum_fatomic -i 10000000 -p 1
+Avg time of 2 executions: 0.051094 secs
+./sum_mutex -i 10000000 -p 2
+Avg time of 2 executions: 0.384918 secs
+./sum_fatomic -i 10000000 -p 2
+Avg time of 2 executions: 0.290228 secs
+./sum_mutex -i 10000000 -p 4
+Avg time of 2 executions: 0.468730 secs
+./sum_fatomic -i 10000000 -p 4
+Avg time of 2 executions: 0.329684 secs
+./sum_mutex -i 10000000 -p 8
+Avg time of 2 executions: 0.479957 secs
+./sum_fatomic -i 10000000 -p 8
+Avg time of 2 executions: 0.326030 secs
+./sum_mutex -i 100000000 -p 1
+Avg time of 2 executions: 1.544072 secs
+./sum_fatomic -i 100000000 -p 1
+Avg time of 2 executions: 0.505476 secs
+./sum_mutex -i 100000000 -p 2
+Avg time of 2 executions: 5.436794 secs
+./sum_fatomic -i 100000000 -p 2
+Avg time of 2 executions: 3.111835 secs
+./sum_mutex -i 100000000 -p 4
+Avg time of 2 executions: 4.574899 secs
+./sum_fatomic -i 100000000 -p 4
+Avg time of 2 executions: 3.360861 secs
+./sum_mutex -i 100000000 -p 8
+Avg time of 2 executions: 4.678492 secs
+./sum_fatomic -i 100000000 -p 8
+Avg time of 2 executions: 3.492728 secs
+./sum_mutex -i 1000000000 -p 1
+Avg time of 2 executions: 15.435337 secs
+./sum_fatomic -i 1000000000 -p 1
+Avg time of 2 executions: 5.050207 secs
+./sum_mutex -i 1000000000 -p 2
+Avg time of 2 executions: 48.065971 secs
+./sum_fatomic -i 1000000000 -p 2
+Avg time of 2 executions: 30.743956 secs
+./sum_mutex -i 1000000000 -p 4
+Avg time of 2 executions: 44.638900 secs
+./sum_fatomic -i 1000000000 -p 4
+Avg time of 2 executions: 34.505432 secs
+./sum_mutex -i 1000000000 -p 8
+Avg time of 2 executions: 47.081233 secs
+./sum_fatomic -i 1000000000 -p 8
+Avg time of 2 executions: 33.358398 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_5/output/assignment_1_5.png
+###############################################################
+
+
+####################### Assignment 1.6 #######################
+rm -rf *.o linear_system_solver
+gcc -Wall -fopenmp -c linear_system_solver.c -o linear_system_solver.o
+gcc -c ../common/matrix_functions.c
+gcc -Wall -fopenmp linear_system_solver.o matrix_functions.o -o linear_system_solver
+./linear_system_solver -n 10000
+Avg time of 1 executions: Gauss elimination:985.387171 secs - Back substitution 0.145102
+./linear_system_solver -n 10000 -p -t 1
+Avg time of 1 executions: Gauss elimination:990.667537 secs - Back substitution 0.162805
+./linear_system_solver -n 10000 -p -t 2
+Avg time of 1 executions: Gauss elimination:512.019042 secs - Back substitution 0.100075
+./linear_system_solver -n 10000 -p -t 4
+Avg time of 1 executions: Gauss elimination:276.580624 secs - Back substitution 0.067717
+./linear_system_solver -n 10000 -p -t 8
+Avg time of 1 executions: Gauss elimination:288.802854 secs - Back substitution 0.386511
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_6/output/assignment_1_6.png
+###############################################################
+
+
+####################### Assignment 1.7 #######################
+rm -rf *.o merge_sort
+gcc -Wall -fopenmp -c merge_sort.c -o merge_sort.o
+gcc -c ../common/matrix_functions.c
+gcc -Wall -fopenmp merge_sort.o matrix_functions.o -o merge_sort -lm
+./merge_sort -n 10000000
+Avg time of 2 executions: 2.691743 secs
+./merge_sort -n 10000000 -p -t 1 -s 0
+Avg time of 2 executions: 4.109858 secs
+./merge_sort -n 10000000 -p -t 2 -s 0
+Avg time of 2 executions: 11.726144 secs
+./merge_sort -n 10000000 -p -t 4 -s 0
+Avg time of 2 executions: 10.554769 secs
+./merge_sort -n 10000000 -p -t 8 -s 0
+Avg time of 2 executions: 8.594639 secs
+./merge_sort -n 10000000 -p -t 16 -s 0
+Avg time of 2 executions: 8.449195 secs
+./merge_sort -n 10000000 -p -t 1 -s 250
+Avg time of 2 executions: 2.970968 secs
+./merge_sort -n 10000000 -p -t 2 -s 250
+Avg time of 2 executions: 1.634562 secs
+./merge_sort -n 10000000 -p -t 4 -s 250
+Avg time of 2 executions: 1.318013 secs
+./merge_sort -n 10000000 -p -t 8 -s 250
+Avg time of 2 executions: 1.017873 secs
+./merge_sort -n 10000000 -p -t 16 -s 250
+Avg time of 2 executions: 0.961789 secs
+./merge_sort -n 10000000 -p -t 1 -s 1000
+Avg time of 2 executions: 2.954834 secs
+./merge_sort -n 10000000 -p -t 2 -s 1000
+Avg time of 2 executions: 1.596353 secs
+./merge_sort -n 10000000 -p -t 4 -s 1000
+Avg time of 2 executions: 1.285189 secs
+./merge_sort -n 10000000 -p -t 8 -s 1000
+Avg time of 2 executions: 0.970714 secs
+./merge_sort -n 10000000 -p -t 16 -s 1000
+Avg time of 2 executions: 0.935217 secs
+./merge_sort -n 100000000
+Avg time of 2 executions: 29.297526 secs
+./merge_sort -n 100000000 -p -t 1 -s 0
+Avg time of 2 executions: 43.694590 secs
+./merge_sort -n 100000000 -p -t 2 -s 0
+Avg time of 2 executions: 118.678785 secs
+./merge_sort -n 100000000 -p -t 4 -s 0
+Avg time of 2 executions: 101.006368 secs
+./merge_sort -n 100000000 -p -t 8 -s 0
+Avg time of 2 executions: 86.300030 secs
+./merge_sort -n 100000000 -p -t 16 -s 0
+Avg time of 2 executions: 85.556853 secs
+./merge_sort -n 100000000 -p -t 1 -s 250
+Avg time of 2 executions: 32.008206 secs
+./merge_sort -n 100000000 -p -t 2 -s 250
+Avg time of 2 executions: 17.595617 secs
+./merge_sort -n 100000000 -p -t 4 -s 250
+Avg time of 2 executions: 14.387327 secs
+./merge_sort -n 100000000 -p -t 8 -s 250
+Avg time of 2 executions: 10.660540 secs
+./merge_sort -n 100000000 -p -t 16 -s 250
+Avg time of 2 executions: 10.089416 secs
+./merge_sort -n 100000000 -p -t 1 -s 1000
+Avg time of 2 executions: 31.919367 secs
+./merge_sort -n 100000000 -p -t 2 -s 1000
+Avg time of 2 executions: 16.992002 secs
+./merge_sort -n 100000000 -p -t 4 -s 1000
+Avg time of 2 executions: 14.090291 secs
+./merge_sort -n 100000000 -p -t 8 -s 1000
+Avg time of 2 executions: 10.625656 secs
+./merge_sort -n 100000000 -p -t 16 -s 1000
+Avg time of 2 executions: 10.086756 secs
+Results have been saved to /home/users/cs2200020/parallel_systems_m127_2024/code/assignment_1_7/output/assignment_1_7.png
+###############################################################
