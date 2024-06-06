@@ -31,7 +31,7 @@ int parse_arguments(int argc, char* argv[], int *rows_M, int *cols_N, int *num_o
 		return 2;
 	}
 
-	printf("rows_M: %d\ncols_N: %d\nNumber of Threads: %d\n", *rows_M, *cols_N, *num_of_threads);
+	printf("size_M: %d\nsize_N: %d\nNumber of Threads: %d\n", *rows_M, *cols_N, *num_of_threads);
 
 	return 0;
 }
