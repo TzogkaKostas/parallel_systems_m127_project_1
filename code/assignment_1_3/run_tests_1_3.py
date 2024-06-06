@@ -21,11 +21,12 @@ def run_executable(executable, m, n, num_of_threads, schedule, attempt):
 def parse_output(splitlines):
 	num_of_threads = 1
 	scheduling_type = ""
+	rows_M = rows_N = 0
 	for line in splitlines:
 		splits = line.split(':')
-		if splits[0] == "rows_M":
+		if splits[0] == "size_M":
 			rows_M = int(splits[1])
-		if splits[0] == "cols_N":
+		if splits[0] == "size_N":
 			rows_N = int(splits[1])
 		elif splits[0] == "Number of Threads":
 			num_of_threads = int(splits[1])
