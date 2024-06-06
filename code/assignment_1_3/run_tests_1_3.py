@@ -70,9 +70,9 @@ def run_tests(executables, matrix_sizes, num_of_threads_list, schedules):
 
 
 g_executables = ['./matrix_vec_mult_omp']
-g_matrix_sizes = [(10000, 10000), (20000, 20000)]
+g_matrix_sizes = [(10000, 10000)]
 g_num_of_threads_list = [1, 2, 4, 8]
-g_schedules = ['static,1', 'guided', 'dynamic,1']
+g_schedules = ['static', 'static,1', 'guided', 'dynamic,1']
 
 # g_matrix_sizes = [(1000, 1000), (2000, 2000)]
 
